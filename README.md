@@ -3,7 +3,8 @@
 TernOS is an original hobby operating system for x86-64, written from scratch in C and
 assembly. It boots through UEFI and GRUB (Multiboot2) into a higher-half kernel with paging,
 preemptive multitasking, ring-3 processes with copy-on-write `fork`/`exec`, a writable FAT16
-disk, and a small Unix-like shell with ~45 user programs, including a line editor and a game.
+disk, and a small Unix-like shell with about 45 user programs, including a line editor and a game.
+Everything runs in QEMU, and a headless test suite checks every feature automatically.
 
 ![TernOS session](docs/media/session.gif)
 
@@ -11,26 +12,30 @@ disk, and a small Unix-like shell with ~45 user programs, including a line edito
 `tools/mkmedia.sh`: the boot log, `ls`/`cat`/`echo >` on the FAT16 disk, a pipe into `wc`,
 `ps`, then `/bin/demo` drawing straight to the framebuffer from ring 3.*
 
+### Why it is interesting
+
+TernOS covers the whole path from firmware to a working user space. The kernel sets up its own
+CPU tables, memory management, scheduler, drivers and file systems. User programs are ordinary
+ELF64 executables that talk to the kernel only through `syscall`. A faulting program is
+killed and the kernel keeps running. Files you write to `/disk` are stored on a FAT16 disk
+image and survive reboots.
+
+Results:
+
+- `make test` passes three headless boots (APIC, legacy 8259/PIT, and the release ISO) plus
+  six crash boots that must panic in a controlled way. Each boot is checked against its serial
+  markers and exit code. The full suite takes about 72 s (limit 120 s).
+- The suite also runs in-kernel unit tests, a system-call fuzzer (3×100000 hostile calls with
+  leak checks), a seeded FAT stress test and a host-side `fsck` of every disk image.
+- `/bin/demo` animates at about 30 fps, and the build is warning-free under `-Werror`.
+- **Limitations:** UEFI only (no BIOS boot), a single CPU (no SMP), no disk partitions, and
+  job control limited to `&`/`fg`/`wait` (no stopping and no `bg`).
+
 ![demo](docs/demo.png)
 
 *`/bin/demo` ("tern flight") running from the boot ISO, captured by `make test`.*
 
-![shell session](docs/demo-console.png)
-
-*A shell session typed by `make demo` (files on the FAT16 disk, a pipe, `ps`, `df`, `uptime`).*
-
-## Status
-
-- `make test` passes: three positive headless boots (APIC, legacy 8259/PIT, and the release
-  ISO) plus six negative crash boots, each checked against its serial markers and exit code;
-  the full suite takes about 72 s (limit 120 s).
-- In-kernel unit tests, a system-call fuzzer (3×100000 hostile calls with leak checks), a
-  seeded FAT stress test and host-side `fsck` of every disk image all run as part of it.
-- `/bin/demo` animates at ~30 fps; builds are warning-free under `-Werror`.
-- **Limitations:** UEFI only (no BIOS boot), single CPU (no SMP), no disk partitions, and job
-  control limited to `&`/`fg`/`wait` (no stopping or `bg`).
-
-## Features
+### Key features
 
 - **Boot:** OVMF (UEFI) → GRUB 2 → Multiboot2 → 32-bit stub → long mode, higher-half kernel
   at `0xFFFFFFFF80000000`; bootable ISO (`build/ternos.iso`)
@@ -64,54 +69,11 @@ disk, and a small Unix-like shell with ~45 user programs, including a line edito
   - `tide [SEED]`, an original game: collect 3 shells and reach the lighthouse before the
     rising tide floods the island (`w a s d` move, `?` hint from a built-in solver, `q` quit)
 
-## Requirements
+![shell session](docs/demo-console.png)
 
-`clang`, `ld.lld` (any of `ld.lld`, `ld.lld-23`, … is auto-detected), `python3`,
-`grub-mkstandalone` / `grub-mkrescue` with the x86_64-efi platform, `xorriso` and `mtools`
-(for the ISO), `qemu-system-x86_64`, and OVMF
-(default `/usr/share/ovmf/OVMF.fd`; override with `make OVMF=/path/to/OVMF.fd`).
+*A shell session typed by `make demo` (files on the FAT16 disk, a pipe, `ps`, `df`, `uptime`).*
 
-## Build and run
-
-```sh
-make          # builds build/ternos.elf, build/esp/EFI/BOOT/BOOTX64.EFI and build/ternos.iso
-make run      # boots in a QEMU window, serial on the terminal; the shell starts
-make run-iso  # same, but boots build/ternos.iso as a CD-ROM (try `demo`, then `poweroff`)
-make run-headless   # no window, serial on stdout (type shell commands there), killed after 60 s
-make test     # headless boot tests, checks serial markers
-make demo     # scripted headless demo: boot ISO -> shell session -> /bin/demo -> poweroff,
-              # PNG screenshots in build/demo/, serial markers + host fsck checked (~20 s)
-make help     # lists all targets
-```
-
-`make run` attaches `build/disk.img` (copied once from `build/userdisk.img`), so files
-written to `/disk` survive reboots; `make fresh-disk` resets it. `tools/screenshot.sh
-[out.png]` boots headless and saves a PNG of the screen.
-
-### Disk image tool
-
-`tools/fatimg.py` manages FAT16 superfloppy images without mtools: `mkfs`, `ls [-R]`, `put`,
-`get`, `mkdir`, `rm`, `mv` and `fsck`. `make disk` builds `build/userdisk.img` from `disk/`.
-
-```sh
-python3 tools/fatimg.py get build/disk.img /notes/todo.txt
-```
-
-Note that OVMF stores an `NvVars` file on the first writable FAT disk it finds when booting
-the ISO.
-
-### Adding a user program
-
-Drop `user/bin/<name>.c` (with `#include "tern.h"` and a `main(int argc, char **argv)`) into
-the tree; `make` compiles it, links it with `user/lib` at 0x400000 and packs it into the
-initrd as `/bin/<name>`. Floating point / SSE may be used; `printf` supports `%f` / `%.Nf`
-(up to 9 decimals) and `%.Ns`.
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design, memory map, system call
-table and step-by-step guides for adding a program or a system call (`make docs-check`
-verifies the tables against the sources; `make test` runs it first).
-
-## Architecture
+### How it works
 
 ```mermaid
 flowchart TB
@@ -163,7 +125,10 @@ every boot uses a throwaway copy (`build/boot-esp*`).
 | `0xFFFFFF1000000000` | kernel heap (up to 1 GiB, grows on demand) |
 | `0xFFFFFFFF80100000` | kernel image (physical 1 MiB) |
 
-## Tests
+More detail on the design, the system call table and how-to guides is in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### How it is tested
 
 ![test timings](docs/media/test-times.png)
 
@@ -198,7 +163,7 @@ serial log, and fails if the suite takes over 120 s.
 
 </details>
 
-## Repository layout
+### Repository layout
 
 ```mermaid
 flowchart LR
@@ -238,3 +203,148 @@ docs/                 ARCHITECTURE.md (design, memory map, syscalls, how-tos), s
                       media/ (GIF + chart made by tools/mkmedia.sh and tools/plot_tests.py)
 tests/                headless test runner and expected markers
 ```
+
+## System requirements
+
+- **OS:** Linux on x86-64. Tested on Ubuntu 24.04 LTS. Other distributions work if they
+  provide the packages below.
+- **CPU / RAM:** any x86-64 machine. Each QEMU guest uses 256 MiB of RAM, so 2 GB of host
+  RAM is enough. KVM is not needed (QEMU runs in software emulation).
+- **GPU:** none needed.
+- **Disk space:** about 400 MB for the `build/` directory after `make test` and `make demo`.
+- **Languages:** C11 and x86-64 assembly (compiled with clang; tested with clang 18) and
+  Python 3 for the build tools (standard library only).
+- **Required packages:**
+
+  | Tool | Used for | Ubuntu package |
+  |---|---|---|
+  | `clang` | compiling the kernel and user programs (`--target=x86_64-elf`) | `clang` |
+  | `ld.lld` (also `ld.lld-23`, `ld.lld-18`) | linking; detected automatically | `lld` |
+  | `llvm-nm` or `nm` | the kernel symbol table for backtraces | `llvm` or `binutils` |
+  | `python3` | font, initrd, disk image and docs tools | `python3` |
+  | `grub-mkstandalone`, `grub-mkrescue` (x86_64-efi) | the UEFI boot binary and the ISO | `grub-common`, `grub-efi-amd64-bin` |
+  | `xorriso`, `mtools` | building the ISO | `xorriso`, `mtools` |
+  | `qemu-system-x86_64` | running the OS (tested with QEMU 8.2) | `qemu-system-x86` |
+  | OVMF UEFI firmware | booting in QEMU | `ovmf` |
+
+  ```sh
+  sudo apt update
+  sudo apt install make clang lld llvm python3 grub-common grub-efi-amd64-bin \
+      xorriso mtools qemu-system-x86 ovmf
+  ```
+
+- **Optional tools:**
+  - `pnmtopng` (`netpbm`): `make demo` turns its screenshots into PNG files. Without it
+    they stay as `.ppm` files.
+  - `ffmpeg`, ImageMagick `convert` and the Python package `matplotlib`: only needed to
+    recreate the GIF and chart in `docs/media/` (`tools/mkmedia.sh`, `tools/plot_tests.py`).
+  - `gdb` and `objdump` for debugging the kernel.
+
+## How to run
+
+1. **Clone the repository.**
+
+   ```sh
+   git clone https://github.com/swayanshree07-gif/toy-os.git
+   cd toy-os
+   ```
+
+2. **Install the tools** listed under [System requirements](#system-requirements), then check
+   that the firmware is where the Makefile looks for it (`/usr/share/ovmf/OVMF.fd` or
+   `/usr/share/qemu/OVMF.fd`):
+
+   ```sh
+   ls /usr/share/ovmf/OVMF.fd /usr/share/qemu/OVMF.fd
+   ```
+
+   If OVMF lives somewhere else, add `OVMF=/path/to/OVMF.fd` to every `make` command below.
+
+3. **Build.** This creates `build/ternos.elf`, the UEFI boot binary
+   `build/esp/EFI/BOOT/BOOTX64.EFI` and the bootable `build/ternos.iso`.
+
+   ```sh
+   make
+   ```
+
+   - If you see `clang: command not found` or the link step fails, install `clang` and `lld`.
+   - If `grub-mkstandalone` complains about `x86_64-efi`, install `grub-efi-amd64-bin`.
+   - If `grub-mkrescue` fails, the error log is printed; usually `xorriso` or `mtools` is missing.
+
+4. **Run.** A QEMU window opens and the serial console appears in your terminal.
+
+   ```sh
+   make run
+   ```
+
+   You should see OVMF, then GRUB, then the TernOS boot log, followed by the `tsh` shell
+   prompt. Type commands in the QEMU window or in the terminal, for example:
+
+   ```sh
+   ls /bin
+   cat /etc/motd
+   echo hello > /disk/hello.txt
+   cat /disk/hello.txt | wc
+   ps
+   demo
+   tide
+   ted /disk/notes/todo.txt
+   poweroff
+   ```
+
+   `poweroff` shuts the machine down and QEMU exits.
+   - If QEMU says it cannot open the BIOS file, set `OVMF=` as in step 2.
+   - If you have no graphical display (for example over SSH), use `make run-headless`
+     instead (step 6).
+
+5. **Run the tests.** This boots QEMU headless several times (about 72 s) and checks the serial
+   output of each boot.
+
+   ```sh
+   make test
+   ```
+
+   The run ends with a pass message; any missing marker or wrong exit code makes it fail and
+   names the failing boot. If it fails, run `make clean && make test` to rebuild from scratch.
+
+6. **Other things you can do.**
+
+   ```sh
+   make run-iso       # boot build/ternos.iso as a CD-ROM (try `demo`, then `poweroff`)
+   make run-headless  # no window, serial on stdout (type commands there), stopped after 60 s
+   make demo          # scripted headless demo: ISO boot, shell session, /bin/demo, poweroff;
+                      # screenshots in build/demo/ (about 20 s)
+   make docs-check    # check docs/ARCHITECTURE.md against the sources
+   make fresh-disk    # reset the persistent /disk image used by make run
+   make clean         # delete build/
+   make help          # list all targets
+   ```
+
+   To save a PNG screenshot of a headless boot:
+
+   ```sh
+   tools/screenshot.sh build/screen.png
+   ```
+
+### The persistent disk
+
+`make run` attaches `build/disk.img` (copied once from `build/userdisk.img`), so files written
+to `/disk` survive reboots; `make fresh-disk` resets it. `make disk` rebuilds
+`build/userdisk.img` from the files in `disk/`.
+
+`tools/fatimg.py` manages FAT16 images on the host without mtools: `mkfs`, `ls [-R]`, `put`,
+`get`, `mkdir`, `rm`, `mv` and `fsck`. For example, to read a file the OS wrote:
+
+```sh
+python3 tools/fatimg.py get build/disk.img /notes/todo.txt
+```
+
+Note that OVMF stores an `NvVars` file on the first writable FAT disk it finds when booting
+the ISO.
+
+### Adding a user program
+
+Put `user/bin/<name>.c` (with `#include "tern.h"` and a `main(int argc, char **argv)`) into
+the tree; `make` compiles it, links it with `user/lib` at 0x400000 and packs it into the
+initrd as `/bin/<name>`. Floating point / SSE may be used; `printf` supports `%f` / `%.Nf`
+(up to 9 decimals) and `%.Ns`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for
+step-by-step guides to adding a program or a system call.
