@@ -1,0 +1,5 @@
+make: Nothing to be done for 'all'.
+
+real	0m0.050s
+user	0m0.026s
+sys	0m0.010s

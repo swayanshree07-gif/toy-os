@@ -1,0 +1,573 @@
+python3 tools/checkdocs.py
+DOCS OK (43 syscalls, 9 memory map rows, 45 programs)
+QEMU="qemu-system-x86_64" QEMU_COMMON="-machine q35 -m 256M -bios /usr/share/ovmf/OVMF.fd -net none -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04" tests/run_tests.sh build
+== test
+  time  test: 18.1 s
+  PASS  qemu exit status 33
+  PASS  TernOS [0-9.]+ booting
+  PASS  \[TEST\] boot: long mode ok
+  PASS  \[TEST\] mb2: [0-9]+ tags, mmap [0-9]+ entries, [0-9]+ MiB usable
+  PASS  \[TEST\] mb2: framebuffer [0-9]+x[0-9]+x32
+  PASS  \[TEST\] gdt ok
+  PASS  \[TEST\] idt: int3 caught at [0-9a-f]+
+  PASS  \[TEST\] idt: ud2 caught at [0-9a-f]+, resumed
+  PASS  \[TEST\] idt: divide error caught
+  PASS  \[TEST\] idt: page fault fixed up \(cr2=7fff00000000\)
+  PASS  \[TEST\] idt: #GP fixed up, valid probe ok
+  PASS  \[TEST\] pmm ok: [0-9]+ frames free \([0-9]+ MiB\), exhausted and refilled
+  PASS  \[TEST\] vmm: kernel at ffffffff801[0-9a-f]+ \(phys 1[0-9a-f]+\), direct map ok
+  PASS  \[TEST\] vmm ok: map/alias/translate/unmap, identity map gone
+  PASS  \[TEST\] vmm: W\^X and NX enforced
+  PASS  \[TEST\] heap ok: 4000 random ops, [0-9]+ live at end, [0-9]+ KiB mapped, fully coalesced
+  PASS  \[TEST\] acpi: [0-9]+ tables, madt: 1 cpu\(s\), 1 ioapic\(s\), lapic fee00000, [0-9]+ isa overrides, irq0->gsi2
+  PASS  \[TEST\] timer: 50 ticks in [0-9]+ ms
+  PASS  \[TEST\] timer: sleep_ms\(120\) -> [0-9]+ ms
+  PASS  \[TEST\] kbd: got 'hi T!'
+  PASS  \[TEST\] kprintf ok
+  PASS  \[TEST\] fb: console ok
+  PASS  \[TEST\] all done
+  PASS  \[TEST\] threads ok: interleaved 'A0B0A1B1A2B2', exit codes joined, stacks freed
+  PASS  \[TEST\] sched preempt ok: 3 busy threads ran [0-9]+/[0-9]+/[0-9]+ ticks, [0-9]+ preemptions
+  PASS  \[TEST\] sched sleep ok: 50 ms -> [0-9]+ ms, 100 ms -> [0-9]+ ms, woke in order
+  PASS  \[TEST\] sync: mutex counter 300, [0-9]+ contended locks
+  PASS  \[TEST\] sync ok: producer/consumer 2x1000 items, sum [0-9]+, spinlock irq-safe
+  PASS  \[TEST\] fbdev ok: [0-9]+x[0-9]+, [0-9]+ blits, released at exit, console repainted, frames back
+  PASS  \[TEST\] selftest ([0-9]+)/\1 passed
+  PASS  \[TEST\] ring3 ok: ran at cpl 3 \(cs=23 ss=1b\), user stack ok, #UD at 40[0-9a-f]+ trapped and killed
+  PASS  \[TEST\] syscall write ok: hello from ring 3
+  PASS  \[TEST\] syscall ok: getpid [0-9]+, write, sleep_ms, regs preserved, exit 10[0-9]+
+  PASS  \[TEST\] syscall bad args rejected: EFAULT x3, EBADF, ENOSYS
+  PASS  \[TEST\] user faults isolated: #GP, kernel read #PF, code write #PF killed
+  PASS  \[TEST\] user preempt ok: 2 ring-3 spinners in [0-9]+ ms, [0-9]+/[0-9]+ irqs in ring 3, [0-9]+/[0-9]+ switches
+  PASS  \[TEST\] user processes freed: address spaces and frames back to baseline
+  PASS  \[TEST\] initrd: [0-9]+ files, [0-9]+ bytes of data, /etc/motd ok, crc32 verified
+  PASS  \[TEST\] ramfs ok: files/dirs/devices, seek\+append\+holes, unlink while open, [0-9]+ nodes, no leaks
+  PASS  \[TEST\] elf hello ok: hello from an ELF program, pid [0-9]+, argc 3 'one' 'two words'
+  PASS  \[TEST\] user fs ok: open/read/write/lseek/readdir/stat/unlink from ring 3
+  PASS  \[TEST\] elf loader ok: /bin/hello exit 42, /bin/fstest \+ /bin/ulibtest passed, /bin/segv killed, ENOENT/EACCES/ENOEXEC rejected, no frames leaked
+  PASS  \[TEST\] ulibc ok: printf formats, brk, 3000 malloc/realloc/free ops, heap [0-9]+ KiB in 1 free block\(s\)
+  PASS  \[TEST\] wait ok: spawn/wait exit codes, wait\(-1\) x4, ECHILD, getppid, fault status 142, chdir/getcwd
+  PASS  \[TEST\] exec ok: pid [0-9]+ ran exectest -> exectest stage2 -> child, exit 77, fds/cwd/children kept, no frames leaked
+  PASS  \[TEST\] process tree ok: orphans reaped, [0-9]+ processes live, no frames leaked
+  PASS  \[TEST\] kill ok: spinner, sleeper \([0-9]+ ms\), waiter, self killed with 137; spawn fds redirect; proclist [0-9]+ procs; sysinfo
+  PASS  ^fputest 1: ok, sum 1644[0-9]+/1e9
+  PASS  ^fputest 2: ok, sum 1644[0-9]+/1e9
+  PASS  \[TEST\] pipes ok: eof/epipe/ebadf, 108894 bytes seq->pipe, 3-stage pipeline, kill while blocked, emfile, pgid, rename, [0-9]+ spawns then EAGAIN; [0-9]+ pipes created
+  PASS  \[TEST\] fuzz ok: [0-9]+ calls, [0-9]+ ok, [0-9]+ errors \([0-9]+ ENOSYS, [0-9]+ EFAULT\), /fuzz removed
+  PASS  \[TEST\] robustness ok: 3x100000 fuzzed syscalls, kernel heap consistent, no frames/nodes/pipes leaked
+  PASS  \[TEST\] fpu ok: 2 processes kept xmm0-15/x87/double state over [0-9]+\+[0-9]+ switches, [0-9]+ fxsaves
+  PASS  \[TEST\] tty read ok: 'abc', 'ok go' in 2 reads, backspace, \^U, \^D eof
+  PASS  \[TEST\] tty ok: 2 lines, 3 chars erased, 1 eof
+  PASS  ^\+ echo "script says" hi
+  PASS  ^script says hi
+  PASS  ^/etc.?$
+  PASS  ^  motd +[0-9]+
+  PASS  ^  shtest.sh +[0-9]+
+  PASS  ^Welcome to TernOS
+  PASS  ^tsh: cd: /nowhere: not found
+  PASS  ^\+ status.?$
+  PASS  ^1.?$
+  PASS  ^tsh: /bin/segv: killed \(exception 14\)
+  PASS  ^142.?$
+  PASS  ^tsh: nosuchprog: not found
+  PASS  ^up [0-9]+\.[0-9]{3} s
+  PASS  ^no newline, \+ echo done
+  PASS  ^\+ cat /work/f.txt
+  PASS  ^first line
+  PASS  ^second
+  PASS  ^2 3 18
+  PASS  ^2 3 18 /work/f.txt
+  PASS  ^  count +19
+  PASS  ^  err +0
+  PASS  ^  f.txt +18
+  PASS  ^rm: /work: directory not empty
+  PASS  ^ls: /work: not found
+  PASS  ^tsh: /nowhere: not found
+  PASS  ^tsh: missing file name after redirection
+  PASS  ^mkdir: /etc: already exists
+  PASS  ^  PID  PPID STATE    TIME HEAP NAME
+  PASS  ^ +[0-9]+ +0 block +[0-9]+\.[0-9]{2} +[0-9]+ tsh
+  PASS  ^ +[0-9]+ +[0-9]+ run +[0-9]+\.[0-9]{2} +[0-9]+ ps
+  PASS  ^phys: [0-9]+ KiB total, [0-9]+ KiB used, [0-9]+ KiB free
+  PASS  ^heap: [0-9]+ KiB mapped
+  PASS  ^ramfs: [0-9]+ nodes
+  PASS  ^sched: [0-9]+ processes, [0-9]+ threads
+  PASS  ^kill: 99999: no such process
+  PASS  ^57 57 208
+  PASS  ^tern
+  PASS  ^\+ seq 5 \| tee /w2/nums \| grep -v 3
+  PASS  ^4
+  PASS  ^5 5 10
+  PASS  ^  nums +10
+  PASS  ^  moved +10
+  PASS  ^mv: /w2 -> /w2/inner: can't move a directory into itself
+  PASS  ^tsh: nosuchprog: not found
+  PASS  ^127.?$
+  PASS  ^tsh: cd: builtins can't be used in a pipeline
+  PASS  ^tsh: empty pipeline stage
+  PASS  ^1 1 4
+  PASS  ^pipes: [0-9]+ open, [0-9]+ created, [0-9]+ bytes moved
+  PASS  ^\[1\] [0-9]+.?$
+  PASS  ^\[1\] running +[0-9]+ +spin 400
+  PASS  ^prompt is back
+  PASS  ^\[1\] done +spin 400
+  PASS  ^\[1\] done +seq 3 \| wc > /bgout
+  PASS  ^3 3 6
+  PASS  ^\[1\] exit 4 +child exit 4
+  PASS  ^4.?$
+  PASS  ^tsh: fg: no such job
+  PASS  ^tsh: cd: builtins can't run in the background
+  PASS  ^tsh: & without a command
+  PASS  ^before exec
+  PASS  ^tsh: exec: nosuchprog: not found
+  PASS  ^replaced by exec
+  PASS  ^jobs: prog & +\(background\)
+  PASS  ^\+ grep -c / /bout
+  PASS  ^3.?$
+  PASS  ^tsh: /nodir/x: not found
+  PASS  ^console is back
+  PASS  ^1 1 5.?$
+  PASS  ^66.?$
+  PASS  ^pipelines: prog1 .*pwd/status/help/jobs too
+  PASS  ^\[1\] running +[0-9]+ +spin 300
+  PASS  ^1 1 2.?$
+  PASS  ^/.?$
+  PASS  ^tsh: nosuchprog: not found
+  PASS  ^tsh: pwd: builtins can't run in the background
+  PASS  ^tsh: exit: builtins can't be used in a pipeline
+  PASS  ^builtin pipes done
+  PASS  \[TEST\] shell script ok: exit 5
+  PASS  tern:/\$ echo hi from tsh
+  PASS  ^hi from tsh
+  PASS  tern:/etc\$ pwd
+  PASS  tern:/etc\$ spin 20000
+  PASS  ^spin: started \(pid [0-9]+, 20000 ms\)
+  PASS  ^\^C
+  PASS  ^tsh: spin: interrupted
+  PASS  ^130
+  PASS  tern:/etc\$ yes \| /bin/spin 30000
+  PASS  ^spin: started \(pid [0-9]+, 30000 ms\)
+  PASS  ^tsh: yes: interrupted
+  PASS  ^tsh: /bin/spin: interrupted
+  PASS  ^\[1\] running +[0-9]+ +spin 600
+  PASS  ^\[1\] done +spin 600
+  PASS  tern:/etc\$ exit 3
+  PASS  \[TEST\] shell ok: interactive session, exit 3
+  PASS  \[TEST\] pci: [0-9]+ devices, host bridge 8086:29c0, ahci 8086:2922 at 00:1f.2
+  PASS  \[TEST\] ahci: disk [0-9] on port 2 "QEMU HARDDISK" 64 sectors, lba 0/37/63 \+ 10..17 verified, bad requests rejected
+  PASS  \[TEST\] ahci: boot disk MBR 55aa ok
+  PASS  \[TEST\] fat: /disk big.bin 100000 bytes \(scattered clusters\) verified in odd chunks \+ seek, nested dirs, empty file
+  PASS  \[TEST\] fat write: 20000-byte file in odd chunks \+ overwrite \+ hole, append, truncate, mkdir with 40 files \(dir grows, long names\), rename/EXDEV/ENOTEMPTY errors, all unlinked, [0-9]+ clusters free \(no leak\)
+  PASS  ^fat: disk [0-9] mounted at /disk: FAT16, 8095 clusters of 512 bytes, ([678]|10) files
+  PASS  ^nested ok
+  PASS  ^2 7 34[[:space:]]*$
+  PASS  ^tsh: /disk/a-name-that-is-far-too-long-for-the-vfs-of-ternos-56b.txt: name too long
+  PASS  ^  My Long Notes.txt +34
+  PASS  ^mv: .*cross-device
+  PASS  ^Hello from a FAT16 disk!
+  PASS  ^  big.bin +100000
+  PASS  ^ted: /disk/ted.txt: new file
+  PASS  ^2	second line
+  PASS  ^3.?$
+  PASS  ^\? invalid address
+  PASS  ^\? unknown command
+  PASS  ^ted: /disk/ted.txt: 3 lines, 27 bytes
+  PASS  ^3 4 27.?$
+  PASS  ^title.?$
+  PASS  ^line one.?$
+  PASS  ^27.?$
+  PASS  ^tide: seed 7 \(island 0\), collect 3 shells
+  PASS  ^  ~~1@699\*9999.?$
+  PASS  ^tide: hint d \(22 moves to win\)
+  PASS  ^tide: shell! 3/3
+  PASS  ^  ~~~~~58@9975.?$
+  PASS  ^tide: WON seed 7 in 22 moves, 3/3 shells, tide 4
+  PASS  ^tide: unknown key 'x'
+  PASS  ^tide: gave up after 6 moves
+  PASS  ^tide: splash, that is water
+  PASS  ^tide: DROWNED at move 5 with 0/3 shells
+  PASS  ^usage: tide \[SEED\]
+  PASS  ^lazy: brk \+4096 KiB -> 0 new pages mapped, 0 frames used
+  PASS  ^lazy: touched 1024 heap pages -> 1024 new pages mapped, 0 bad
+  PASS  ^lazy: syscall buffer in lazy page ok
+  PASS  ^lazy: 128-deep recursion -> stack grew by 1[2-3][0-9] pages
+  PASS  ^lazy: brk shrink freed 102[4-6] frames
+  PASS  ^lazy: recursing until the guard page
+  PASS  user fault: pid [0-9]+ 'lazy': page fault \(vector 14, error 6\) at rip [0-9a-f]+ cr2 7fffffefdf[0-9a-f]+ \(stack overflow: guard page\) -> killed
+  PASS  ^tsh: lazy: killed \(exception 14\)
+  PASS  ^mmap: 1024 KiB at 100000[0-9a-f]+ -> 0 pages mapped
+  PASS  ^mmap: touched 256 pages -> 256 mapped, 0 bad
+  PASS  ^mmap: read\(\) into lazy mmap page -> 16
+  PASS  ^mmap: munmap middle 64 pages -> 64 pages freed
+  PASS  ^mmap: outer parts intact, 0 bad
+  PASS  ^mmap: next small map reuses the hole
+  PASS  ^mmap: bad args -> -22 -22 -22
+  PASS  ^mmap: all unmapped -> 0 pages, frames back to start \(0\)
+  PASS  ^mmap: wrote 42, unmapping and touching again
+  PASS  user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 6\) at rip [0-9a-f]+ cr2 100000[0-9a-f]+ -> killed
+  PASS  ^tsh: mmap: killed \(exception 14\)
+  PASS  ^mmap: read-only page reads 0, writing
+  PASS  user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 7\) at rip [0-9a-f]+ cr2 100000[0-9a-f]+ -> killed
+  PASS  ^forktest: child pid [0-9]+ ppid [0-9]+, fork shared [0-9]+ pages using [0-9]+ frames \(shared\)
+  PASS  ^forktest: child value 2, buffer 0 bad, wrote 16 pages -> 16 copies
+  PASS  ^forktest: parent value 1, child exit 7, buffer 0 bad, pipe 'via pipe' \(8\)
+  PASS  ^forktest: parent rewrote 256 pages after child exit -> 0 copies, reused
+  PASS  ^forktest: 2x100 fork/exit rounds -> frames back to start \(0, 0; kernel heap grew [0-9]+, [0-9]+ pages\)
+  PASS  ^forktest: deep stack 64 frames -> sum 106, stack pages copied on write
+  PASS  ^forktest: fork\+exec -> 'exec from child', exit 0
+  PASS  ^forktest: under memory pressure 4/4 forks failed -> ENOMEM \(-12\), after munmap fork exit 5, frames ok
+  PASS  ^forktest: value 3, cow fork ok
+  PASS  ^fork: [1-9][0-9]* forks, [0-9]+ pages shared, [0-9]+ copied, [0-9]+ reused, 0 frames shared now
+  PASS  ^Type    Size\(KiB\)  Used\(KiB\) Avail\(KiB\) Use%  Mounted on
+  PASS  ^ramfs +[1-9][0-9]+ +[0-9]+ +[1-9][0-9]+ +[0-9]+%  /[[:space:]]*$
+  PASS  ^fat16 +40[0-9][0-9] +1[0-9][0-9] +3[0-9]{3} +[0-9]%  /disk[[:space:]]*$
+  PASS  ^fat16 +40[0-9][0-9] +2[0-9][0-9] +3[0-9]{3} +[0-9]%  /disk[[:space:]]*$
+  PASS  ^sync: 1 volume flushed
+  PASS  ^00:1f\.2 8086:2922 class 010601 sata +irq [0-9]+
+  PASS  ^lspci: [1-9][0-9]* devices
+  PASS  ^disk[0-9] +[0-9]+ +8192 4096 K  QEMU HARDDISK +/disk[[:space:]]*$
+  PASS  ^lsblk: [1-9][0-9]* disks?
+  PASS  ^00000000  68 65 6c 6c 6f 2c 20 74  65 72 6e 6f 73 0a        \|hello, ternos\.\|
+  PASS  ^0000000e[[:space:]]*$
+  PASS  ^00000010  02 00 3e 00                                       \|\.\.>\.\|
+  PASS  ^00000004  6f 20 66 72                                       \|o fr\|
+  PASS  ^\*[[:space:]]*$
+  PASS  ^00000040[[:space:]]*$
+  PASS  ^- +[0-9]+ +100000  big\.bin[[:space:]]*$
+  PASS  ^d +[0-9]+ +[0-9]+  docs/[[:space:]]*$
+  PASS  ^total [0-9]+ entries, [0-9]+ bytes
+  PASS  ^- +[0-9]+ +59  /etc/motd[[:space:]]*$
+  PASS  ^fsstress: 600 ops \(create [0-9]+, write [0-9]+, append [0-9]+, unlink [0-9]+, rename [0-9]+, check [0-9]+\), 0 mismatches
+  PASS  ^fsstress: disk full after [0-9]+ KiB -> write -28 \(ENOSPC ok\), size ok, [0-9]+ clusters free, next write -28
+  PASS  ^fsstress: after unlink all clusters back
+  PASS  ^fsstress: cleanup -> free clusters equal \([0-9]+, start [0-9]+\); fs stress ok
+  PASS  ^diskfault: writer killed during I/O \(status [0-9]+\) -> [1-9][0-9]* whole chunks, data ok
+  PASS  ^diskfault: child faulted with 3 open files \(status 142\) -> 3/3 complete, unlinked
+  PASS  ^diskfault: write from half-unmapped buffer -> (-14, file size 0|4096, file size 4096), still alive
+  PASS  ^diskfault: cleanup -> free clusters equal \([0-9]+, start [0-9]+\); fault isolation ok
+  PASS  \[TEST\] apic: lapic id 0 ver [0-9a-f]+, ioapic 24 pins, 8259 fully masked
+  PASS  \[TEST\] timer source: lapic \([0-9]+ counts/tick at div 16\)
+  PASS  \[TEST\] fat: persist.txt \+ pdir/p2.txt written for the next boot
+  PASS  host: fatimg get /persist.txt
+  PASS  host: fatimg get /pdir/p2.txt
+  PASS  host: fatimg get long name renamed into pdir (Day 24)
+  PASS  host: fatimg ls shows the moved long-named directory
+  PASS  host: mtools agrees on the long names
+  PASS  host: no scratch files left (w1.dat, newdir, shdir, notes.txt)
+  PASS  host: big.bin intact (compared with the pristine image)
+  PASS  host: fatimg fsck (FAT copies equal, chains, sizes, no lost clusters)
+== test-pic
+  time  test-pic: 18.0 s
+  PASS  qemu exit status 33
+  PASS  TernOS [0-9.]+ booting
+  PASS  \[TEST\] boot: long mode ok
+  PASS  \[TEST\] mb2: [0-9]+ tags, mmap [0-9]+ entries, [0-9]+ MiB usable
+  PASS  \[TEST\] mb2: framebuffer [0-9]+x[0-9]+x32
+  PASS  \[TEST\] gdt ok
+  PASS  \[TEST\] idt: int3 caught at [0-9a-f]+
+  PASS  \[TEST\] idt: ud2 caught at [0-9a-f]+, resumed
+  PASS  \[TEST\] idt: divide error caught
+  PASS  \[TEST\] idt: page fault fixed up \(cr2=7fff00000000\)
+  PASS  \[TEST\] idt: #GP fixed up, valid probe ok
+  PASS  \[TEST\] pmm ok: [0-9]+ frames free \([0-9]+ MiB\), exhausted and refilled
+  PASS  \[TEST\] vmm: kernel at ffffffff801[0-9a-f]+ \(phys 1[0-9a-f]+\), direct map ok
+  PASS  \[TEST\] vmm ok: map/alias/translate/unmap, identity map gone
+  PASS  \[TEST\] vmm: W\^X and NX enforced
+  PASS  \[TEST\] heap ok: 4000 random ops, [0-9]+ live at end, [0-9]+ KiB mapped, fully coalesced
+  PASS  \[TEST\] acpi: [0-9]+ tables, madt: 1 cpu\(s\), 1 ioapic\(s\), lapic fee00000, [0-9]+ isa overrides, irq0->gsi2
+  PASS  \[TEST\] timer: 50 ticks in [0-9]+ ms
+  PASS  \[TEST\] timer: sleep_ms\(120\) -> [0-9]+ ms
+  PASS  \[TEST\] kbd: got 'hi T!'
+  PASS  \[TEST\] kprintf ok
+  PASS  \[TEST\] fb: console ok
+  PASS  \[TEST\] all done
+  PASS  \[TEST\] threads ok: interleaved 'A0B0A1B1A2B2', exit codes joined, stacks freed
+  PASS  \[TEST\] sched preempt ok: 3 busy threads ran [0-9]+/[0-9]+/[0-9]+ ticks, [0-9]+ preemptions
+  PASS  \[TEST\] sched sleep ok: 50 ms -> [0-9]+ ms, 100 ms -> [0-9]+ ms, woke in order
+  PASS  \[TEST\] sync: mutex counter 300, [0-9]+ contended locks
+  PASS  \[TEST\] sync ok: producer/consumer 2x1000 items, sum [0-9]+, spinlock irq-safe
+  PASS  \[TEST\] fbdev ok: [0-9]+x[0-9]+, [0-9]+ blits, released at exit, console repainted, frames back
+  PASS  \[TEST\] selftest ([0-9]+)/\1 passed
+  PASS  \[TEST\] ring3 ok: ran at cpl 3 \(cs=23 ss=1b\), user stack ok, #UD at 40[0-9a-f]+ trapped and killed
+  PASS  \[TEST\] syscall write ok: hello from ring 3
+  PASS  \[TEST\] syscall ok: getpid [0-9]+, write, sleep_ms, regs preserved, exit 10[0-9]+
+  PASS  \[TEST\] syscall bad args rejected: EFAULT x3, EBADF, ENOSYS
+  PASS  \[TEST\] user faults isolated: #GP, kernel read #PF, code write #PF killed
+  PASS  \[TEST\] user preempt ok: 2 ring-3 spinners in [0-9]+ ms, [0-9]+/[0-9]+ irqs in ring 3, [0-9]+/[0-9]+ switches
+  PASS  \[TEST\] user processes freed: address spaces and frames back to baseline
+  PASS  \[TEST\] initrd: [0-9]+ files, [0-9]+ bytes of data, /etc/motd ok, crc32 verified
+  PASS  \[TEST\] ramfs ok: files/dirs/devices, seek\+append\+holes, unlink while open, [0-9]+ nodes, no leaks
+  PASS  \[TEST\] elf hello ok: hello from an ELF program, pid [0-9]+, argc 3 'one' 'two words'
+  PASS  \[TEST\] user fs ok: open/read/write/lseek/readdir/stat/unlink from ring 3
+  PASS  \[TEST\] elf loader ok: /bin/hello exit 42, /bin/fstest \+ /bin/ulibtest passed, /bin/segv killed, ENOENT/EACCES/ENOEXEC rejected, no frames leaked
+  PASS  \[TEST\] ulibc ok: printf formats, brk, 3000 malloc/realloc/free ops, heap [0-9]+ KiB in 1 free block\(s\)
+  PASS  \[TEST\] wait ok: spawn/wait exit codes, wait\(-1\) x4, ECHILD, getppid, fault status 142, chdir/getcwd
+  PASS  \[TEST\] exec ok: pid [0-9]+ ran exectest -> exectest stage2 -> child, exit 77, fds/cwd/children kept, no frames leaked
+  PASS  \[TEST\] process tree ok: orphans reaped, [0-9]+ processes live, no frames leaked
+  PASS  \[TEST\] kill ok: spinner, sleeper \([0-9]+ ms\), waiter, self killed with 137; spawn fds redirect; proclist [0-9]+ procs; sysinfo
+  PASS  ^fputest 1: ok, sum 1644[0-9]+/1e9
+  PASS  ^fputest 2: ok, sum 1644[0-9]+/1e9
+  PASS  \[TEST\] pipes ok: eof/epipe/ebadf, 108894 bytes seq->pipe, 3-stage pipeline, kill while blocked, emfile, pgid, rename, [0-9]+ spawns then EAGAIN; [0-9]+ pipes created
+  PASS  \[TEST\] fuzz ok: [0-9]+ calls, [0-9]+ ok, [0-9]+ errors \([0-9]+ ENOSYS, [0-9]+ EFAULT\), /fuzz removed
+  PASS  \[TEST\] robustness ok: 3x100000 fuzzed syscalls, kernel heap consistent, no frames/nodes/pipes leaked
+  PASS  \[TEST\] fpu ok: 2 processes kept xmm0-15/x87/double state over [0-9]+\+[0-9]+ switches, [0-9]+ fxsaves
+  PASS  \[TEST\] tty read ok: 'abc', 'ok go' in 2 reads, backspace, \^U, \^D eof
+  PASS  \[TEST\] tty ok: 2 lines, 3 chars erased, 1 eof
+  PASS  ^\+ echo "script says" hi
+  PASS  ^script says hi
+  PASS  ^/etc.?$
+  PASS  ^  motd +[0-9]+
+  PASS  ^  shtest.sh +[0-9]+
+  PASS  ^Welcome to TernOS
+  PASS  ^tsh: cd: /nowhere: not found
+  PASS  ^\+ status.?$
+  PASS  ^1.?$
+  PASS  ^tsh: /bin/segv: killed \(exception 14\)
+  PASS  ^142.?$
+  PASS  ^tsh: nosuchprog: not found
+  PASS  ^up [0-9]+\.[0-9]{3} s
+  PASS  ^no newline, \+ echo done
+  PASS  ^\+ cat /work/f.txt
+  PASS  ^first line
+  PASS  ^second
+  PASS  ^2 3 18
+  PASS  ^2 3 18 /work/f.txt
+  PASS  ^  count +19
+  PASS  ^  err +0
+  PASS  ^  f.txt +18
+  PASS  ^rm: /work: directory not empty
+  PASS  ^ls: /work: not found
+  PASS  ^tsh: /nowhere: not found
+  PASS  ^tsh: missing file name after redirection
+  PASS  ^mkdir: /etc: already exists
+  PASS  ^  PID  PPID STATE    TIME HEAP NAME
+  PASS  ^ +[0-9]+ +0 block +[0-9]+\.[0-9]{2} +[0-9]+ tsh
+  PASS  ^ +[0-9]+ +[0-9]+ run +[0-9]+\.[0-9]{2} +[0-9]+ ps
+  PASS  ^phys: [0-9]+ KiB total, [0-9]+ KiB used, [0-9]+ KiB free
+  PASS  ^heap: [0-9]+ KiB mapped
+  PASS  ^ramfs: [0-9]+ nodes
+  PASS  ^sched: [0-9]+ processes, [0-9]+ threads
+  PASS  ^kill: 99999: no such process
+  PASS  ^57 57 208
+  PASS  ^tern
+  PASS  ^\+ seq 5 \| tee /w2/nums \| grep -v 3
+  PASS  ^4
+  PASS  ^5 5 10
+  PASS  ^  nums +10
+  PASS  ^  moved +10
+  PASS  ^mv: /w2 -> /w2/inner: can't move a directory into itself
+  PASS  ^tsh: nosuchprog: not found
+  PASS  ^127.?$
+  PASS  ^tsh: cd: builtins can't be used in a pipeline
+  PASS  ^tsh: empty pipeline stage
+  PASS  ^1 1 4
+  PASS  ^pipes: [0-9]+ open, [0-9]+ created, [0-9]+ bytes moved
+  PASS  ^\[1\] [0-9]+.?$
+  PASS  ^\[1\] running +[0-9]+ +spin 400
+  PASS  ^prompt is back
+  PASS  ^\[1\] done +spin 400
+  PASS  ^\[1\] done +seq 3 \| wc > /bgout
+  PASS  ^3 3 6
+  PASS  ^\[1\] exit 4 +child exit 4
+  PASS  ^4.?$
+  PASS  ^tsh: fg: no such job
+  PASS  ^tsh: cd: builtins can't run in the background
+  PASS  ^tsh: & without a command
+  PASS  ^before exec
+  PASS  ^tsh: exec: nosuchprog: not found
+  PASS  ^replaced by exec
+  PASS  ^jobs: prog & +\(background\)
+  PASS  ^\+ grep -c / /bout
+  PASS  ^3.?$
+  PASS  ^tsh: /nodir/x: not found
+  PASS  ^console is back
+  PASS  ^1 1 5.?$
+  PASS  ^66.?$
+  PASS  ^pipelines: prog1 .*pwd/status/help/jobs too
+  PASS  ^\[1\] running +[0-9]+ +spin 300
+  PASS  ^1 1 2.?$
+  PASS  ^/.?$
+  PASS  ^tsh: nosuchprog: not found
+  PASS  ^tsh: pwd: builtins can't run in the background
+  PASS  ^tsh: exit: builtins can't be used in a pipeline
+  PASS  ^builtin pipes done
+  PASS  \[TEST\] shell script ok: exit 5
+  PASS  tern:/\$ echo hi from tsh
+  PASS  ^hi from tsh
+  PASS  tern:/etc\$ pwd
+  PASS  tern:/etc\$ spin 20000
+  PASS  ^spin: started \(pid [0-9]+, 20000 ms\)
+  PASS  ^\^C
+  PASS  ^tsh: spin: interrupted
+  PASS  ^130
+  PASS  tern:/etc\$ yes \| /bin/spin 30000
+  PASS  ^spin: started \(pid [0-9]+, 30000 ms\)
+  PASS  ^tsh: yes: interrupted
+  PASS  ^tsh: /bin/spin: interrupted
+  PASS  ^\[1\] running +[0-9]+ +spin 600
+  PASS  ^\[1\] done +spin 600
+  PASS  tern:/etc\$ exit 3
+  PASS  \[TEST\] shell ok: interactive session, exit 3
+  PASS  \[TEST\] pci: [0-9]+ devices, host bridge 8086:29c0, ahci 8086:2922 at 00:1f.2
+  PASS  \[TEST\] ahci: disk [0-9] on port 2 "QEMU HARDDISK" 64 sectors, lba 0/37/63 \+ 10..17 verified, bad requests rejected
+  PASS  \[TEST\] ahci: boot disk MBR 55aa ok
+  PASS  \[TEST\] fat: /disk big.bin 100000 bytes \(scattered clusters\) verified in odd chunks \+ seek, nested dirs, empty file
+  PASS  \[TEST\] fat write: 20000-byte file in odd chunks \+ overwrite \+ hole, append, truncate, mkdir with 40 files \(dir grows, long names\), rename/EXDEV/ENOTEMPTY errors, all unlinked, [0-9]+ clusters free \(no leak\)
+  PASS  ^fat: disk [0-9] mounted at /disk: FAT16, 8095 clusters of 512 bytes, ([678]|10) files
+  PASS  ^nested ok
+  PASS  ^2 7 34[[:space:]]*$
+  PASS  ^tsh: /disk/a-name-that-is-far-too-long-for-the-vfs-of-ternos-56b.txt: name too long
+  PASS  ^  My Long Notes.txt +34
+  PASS  ^mv: .*cross-device
+  PASS  ^Hello from a FAT16 disk!
+  PASS  ^  big.bin +100000
+  PASS  ^ted: /disk/ted.txt: new file
+  PASS  ^2	second line
+  PASS  ^3.?$
+  PASS  ^\? invalid address
+  PASS  ^\? unknown command
+  PASS  ^ted: /disk/ted.txt: 3 lines, 27 bytes
+  PASS  ^3 4 27.?$
+  PASS  ^title.?$
+  PASS  ^line one.?$
+  PASS  ^27.?$
+  PASS  ^tide: seed 7 \(island 0\), collect 3 shells
+  PASS  ^  ~~1@699\*9999.?$
+  PASS  ^tide: hint d \(22 moves to win\)
+  PASS  ^tide: shell! 3/3
+  PASS  ^  ~~~~~58@9975.?$
+  PASS  ^tide: WON seed 7 in 22 moves, 3/3 shells, tide 4
+  PASS  ^tide: unknown key 'x'
+  PASS  ^tide: gave up after 6 moves
+  PASS  ^tide: splash, that is water
+  PASS  ^tide: DROWNED at move 5 with 0/3 shells
+  PASS  ^usage: tide \[SEED\]
+  PASS  ^lazy: brk \+4096 KiB -> 0 new pages mapped, 0 frames used
+  PASS  ^lazy: touched 1024 heap pages -> 1024 new pages mapped, 0 bad
+  PASS  ^lazy: syscall buffer in lazy page ok
+  PASS  ^lazy: 128-deep recursion -> stack grew by 1[2-3][0-9] pages
+  PASS  ^lazy: brk shrink freed 102[4-6] frames
+  PASS  ^lazy: recursing until the guard page
+  PASS  user fault: pid [0-9]+ 'lazy': page fault \(vector 14, error 6\) at rip [0-9a-f]+ cr2 7fffffefdf[0-9a-f]+ \(stack overflow: guard page\) -> killed
+  PASS  ^tsh: lazy: killed \(exception 14\)
+  PASS  ^mmap: 1024 KiB at 100000[0-9a-f]+ -> 0 pages mapped
+  PASS  ^mmap: touched 256 pages -> 256 mapped, 0 bad
+  PASS  ^mmap: read\(\) into lazy mmap page -> 16
+  PASS  ^mmap: munmap middle 64 pages -> 64 pages freed
+  PASS  ^mmap: outer parts intact, 0 bad
+  PASS  ^mmap: next small map reuses the hole
+  PASS  ^mmap: bad args -> -22 -22 -22
+  PASS  ^mmap: all unmapped -> 0 pages, frames back to start \(0\)
+  PASS  ^mmap: wrote 42, unmapping and touching again
+  PASS  user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 6\) at rip [0-9a-f]+ cr2 100000[0-9a-f]+ -> killed
+  PASS  ^tsh: mmap: killed \(exception 14\)
+  PASS  ^mmap: read-only page reads 0, writing
+  PASS  user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 7\) at rip [0-9a-f]+ cr2 100000[0-9a-f]+ -> killed
+  PASS  ^forktest: child pid [0-9]+ ppid [0-9]+, fork shared [0-9]+ pages using [0-9]+ frames \(shared\)
+  PASS  ^forktest: child value 2, buffer 0 bad, wrote 16 pages -> 16 copies
+  PASS  ^forktest: parent value 1, child exit 7, buffer 0 bad, pipe 'via pipe' \(8\)
+  PASS  ^forktest: parent rewrote 256 pages after child exit -> 0 copies, reused
+  PASS  ^forktest: 2x100 fork/exit rounds -> frames back to start \(0, 0; kernel heap grew [0-9]+, [0-9]+ pages\)
+  PASS  ^forktest: deep stack 64 frames -> sum 106, stack pages copied on write
+  PASS  ^forktest: fork\+exec -> 'exec from child', exit 0
+  PASS  ^forktest: under memory pressure 4/4 forks failed -> ENOMEM \(-12\), after munmap fork exit 5, frames ok
+  PASS  ^forktest: value 3, cow fork ok
+  PASS  ^fork: [1-9][0-9]* forks, [0-9]+ pages shared, [0-9]+ copied, [0-9]+ reused, 0 frames shared now
+  PASS  ^Type    Size\(KiB\)  Used\(KiB\) Avail\(KiB\) Use%  Mounted on
+  PASS  ^ramfs +[1-9][0-9]+ +[0-9]+ +[1-9][0-9]+ +[0-9]+%  /[[:space:]]*$
+  PASS  ^fat16 +40[0-9][0-9] +1[0-9][0-9] +3[0-9]{3} +[0-9]%  /disk[[:space:]]*$
+  PASS  ^fat16 +40[0-9][0-9] +2[0-9][0-9] +3[0-9]{3} +[0-9]%  /disk[[:space:]]*$
+  PASS  ^sync: 1 volume flushed
+  PASS  ^00:1f\.2 8086:2922 class 010601 sata +irq [0-9]+
+  PASS  ^lspci: [1-9][0-9]* devices
+  PASS  ^disk[0-9] +[0-9]+ +8192 4096 K  QEMU HARDDISK +/disk[[:space:]]*$
+  PASS  ^lsblk: [1-9][0-9]* disks?
+  PASS  ^00000000  68 65 6c 6c 6f 2c 20 74  65 72 6e 6f 73 0a        \|hello, ternos\.\|
+  PASS  ^0000000e[[:space:]]*$
+  PASS  ^00000010  02 00 3e 00                                       \|\.\.>\.\|
+  PASS  ^00000004  6f 20 66 72                                       \|o fr\|
+  PASS  ^\*[[:space:]]*$
+  PASS  ^00000040[[:space:]]*$
+  PASS  ^- +[0-9]+ +100000  big\.bin[[:space:]]*$
+  PASS  ^d +[0-9]+ +[0-9]+  docs/[[:space:]]*$
+  PASS  ^total [0-9]+ entries, [0-9]+ bytes
+  PASS  ^- +[0-9]+ +59  /etc/motd[[:space:]]*$
+  PASS  ^fsstress: 600 ops \(create [0-9]+, write [0-9]+, append [0-9]+, unlink [0-9]+, rename [0-9]+, check [0-9]+\), 0 mismatches
+  PASS  ^fsstress: disk full after [0-9]+ KiB -> write -28 \(ENOSPC ok\), size ok, [0-9]+ clusters free, next write -28
+  PASS  ^fsstress: after unlink all clusters back
+  PASS  ^fsstress: cleanup -> free clusters equal \([0-9]+, start [0-9]+\); fs stress ok
+  PASS  ^diskfault: writer killed during I/O \(status [0-9]+\) -> [1-9][0-9]* whole chunks, data ok
+  PASS  ^diskfault: child faulted with 3 open files \(status 142\) -> 3/3 complete, unlinked
+  PASS  ^diskfault: write from half-unmapped buffer -> (-14, file size 0|4096, file size 4096), still alive
+  PASS  ^diskfault: cleanup -> free clusters equal \([0-9]+, start [0-9]+\); fault isolation ok
+  PASS  \[TEST\] timer source: pit \(8259 masks [0-9a-f]+\)
+  PASS  \[TEST\] fat: files written by the previous boot read back and removed
+  PASS  host: persisted files removed
+  PASS  host: big.bin intact (compared with the pristine image)
+  PASS  host: fatimg fsck (FAT copies equal, chains, sizes, no lost clusters)
+  PASS  host: fatimg fsck rejects a damaged FAT copy
+== iso
+  time  iso: 14.4 s
+  PASS  qemu exit status 0
+  PASS  ^fat: disk [0-9] mounted at /disk: FAT16, 8095 clusters of 512 bytes, [34] files
+  PASS  ^This image was built on the host by tools/fatimg.py.
+  PASS  fromos.txt
+  PASS  ^ted: /disk/notes/ted.txt: new file
+  PASS  ^16.?$
+  PASS  ^tern:/\$ demo 90
+  PASS  ^demo: running \([0-9]+x[0-9]+\)
+  PASS  ^demo: 90 frames in [0-9]+ ms \([0-9]+\.[0-9] fps\)
+  PASS  tern:/\$ poweroff
+  PASS  ^poweroff: bye
+  PASS  poweroff: ACPI S5 \(PM1a_CNT [0-9a-f]+, SLP_TYP [0-9]+\)
+  PASS  host: fatimg get /notes/fromos.txt (written by the OS)
+  PASS  host: fatimg get /notes/ted.txt (typed into /bin/ted)
+  PASS  host: fatimg fsck of the user disk after the OS wrote to it
+  PASS  demo screenshot: 1024x768 colors=9574 top=14286e top_share=0
+  PASS  console screenshot after demo: 1024x768 colors=2 top=101828 top_share=95
+== crash-df
+  time  crash-df: 1.6 s
+  PASS  qemu exit status 35
+  PASS  crash test: double fault
+  PASS  vector 8 \(double fault\)
+  PASS  rsp 00007fff00001000
+  PASS  KERNEL PANIC: unhandled exception 8 \(double fault\)
+== crash-kfree
+  time  crash-kfree: 1.8 s
+  PASS  qemu exit status 35
+  PASS  crash test: double kfree
+  PASS  KERNEL PANIC: kfree: double free of 0xffffff10[0-9a-f]+
+== crash-null
+  time  crash-null: 1.8 s
+  PASS  qemu exit status 35
+  PASS  crash test: null pointer read
+  PASS  vector 14 \(page fault\) error 0
+  PASS  cr2 0000000000000018
+  PASS  page fault: not-present read kernel
+  PASS  KERNEL PANIC: unhandled exception 14 \(page fault\)
+== crash-panic
+  time  crash-panic: 7.2 s
+  PASS  qemu exit status 35
+  PASS  KERNEL PANIC: crash test: deliberate panic \(x=42\)
+  PASS  backtrace:
+== crash-pf
+  time  crash-pf: 1.6 s
+  PASS  qemu exit status 35
+  PASS  \*\*\* CPU EXCEPTION
+  PASS  vector 14 \(page fault\) error 2
+  PASS  cr2 00007fff00000000
+  PASS  page fault: not-present write kernel
+  PASS  KERNEL PANIC: unhandled exception 14 \(page fault\)
+== crash-stackovf
+  time  crash-stackovf: 7.3 s
+  PASS  qemu exit status 35
+  PASS  crash test: kernel stack overflow
+  PASS  vector 8 \(double fault\)
+  PASS  kernel stack overflow in thread [0-9]+ 'deep-recursion' \(guard page ffffff[0-9a-f]+ hit\)
+  PASS  KERNEL PANIC: unhandled exception 8 \(double fault\)
+TOTAL TIME 73.0 s (budget 120 s)
+ALL TESTS PASSED
+
+real	1m13.088s
+user	0m37.465s
+sys	0m4.136s

@@ -306,6 +306,8 @@ tests/                headless test runner and expected markers
    The run ends with a pass message; any missing marker or wrong exit code makes it fail and
    names the failing boot. If it fails, run `make clean && make test` to rebuild from scratch.
 
+   All 546 checks across 9 headless boots pass — see [full test results](docs/TEST_RESULTS.md).
+
 6. **Other things you can do.**
 
    ```sh

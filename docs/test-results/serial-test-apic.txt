@@ -1,0 +1,708 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+
+TernOS 0.1.0 booting
+[TEST] boot: long mode ok
+bootloader: GRUB 2.12-1ubuntu7.3
+cmdline: 'test kbd'
+memory map (20 entries):
+  0000000000000000-000000000009ffff usable
+  0000000000100000-00000000007fffff usable
+  0000000000800000-0000000000807fff acpi-nvs
+  0000000000808000-000000000080afff usable
+  000000000080b000-000000000080bfff acpi-nvs
+  000000000080c000-000000000080ffff usable
+  0000000000810000-00000000008fffff acpi-nvs
+  0000000000900000-000000000ec0ffff usable
+  000000000ec10000-000000000ecd0fff reserved
+  000000000ecd1000-000000000f4ecfff usable
+  000000000f4ed000-000000000f5ecfff reserved
+  000000000f5ed000-000000000f6ecfff other
+  000000000f6ed000-000000000f76cfff reserved
+  000000000f76d000-000000000f77efff acpi-reclaim
+  000000000f77f000-000000000f7fefff acpi-nvs
+  000000000f7ff000-000000000fef3fff usable
+  000000000fef4000-000000000ff77fff reserved
+  000000000ff78000-000000000fffffff acpi-nvs
+  00000000e0000000-00000000efffffff reserved
+  000000fd00000000-000000ffffffffff reserved
+[TEST] mb2: 12 tags, mmap 20 entries, 249 MiB usable
+[TEST] mb2: framebuffer 1024x768x32 at 80000000 pitch 4096
+[TEST] gdt ok (cs=8 ds=10 tr=28)
+idt loaded (256 vectors)
+[TEST] idt: int3 caught at ffffffff8010d89e
+[TEST] idt: ud2 caught at ffffffff8010d90c, resumed
+[TEST] idt: divide error caught
+[TEST] idt: page fault fixed up (cr2=7fff00000000)
+[TEST] idt: #GP fixed up, valid probe ok
+pmm: 65268 frames (254 MiB) tracked, 63138 free (246 MiB), bitmap 136 KiB at 364000
+  reserved 0000000000000000-00000000000fffff low 1 MiB
+  reserved 0000000000100000-000000000017bfff kernel
+  reserved 0000000000079000-000000000007afff mb2 info
+  reserved 000000000017c000-0000000000363fff module
+  reserved 0000000000364000-0000000000385fff pmm bitmap
+vmm: kernel PML4 at 386000, direct map 4096 MiB, nx on
+heap: at ffffff1000000000, 64 KiB mapped
+[TEST] pmm ok: 62857 frames free (245 MiB), exhausted and refilled
+[TEST] vmm: kernel at ffffffff8010a020 (phys 10a020), direct map ok
+[TEST] vmm ok: map/alias/translate/unmap, identity map gone (cr2=ffffff0000007000)
+[TEST] vmm: W^X and NX enforced
+[TEST] heap ok: 4000 random ops, 70 live at end, 448 KiB mapped, fully coalesced
+initrd: 52 files, 1996560 bytes at phys 17c000
+  README                                      205
+  bin/cat                                   39160
+  bin/child                                 38344
+  bin/cp                                    40328
+  bin/demo                                  59256
+  bin/df                                    39736
+  bin/diskfault                             50512
+  bin/echo                                  37696
+  bin/exectest                              52512
+  bin/forktest                              54152
+  bin/fputest                               44056
+  bin/fsstress                              54752
+  bin/fstest                                51200
+  bin/fuzz                                  49864
+  bin/grep                                  41248
+  bin/head                                  38912
+  bin/hello                                 38384
+  bin/hexdump                               45776
+  bin/kill                                  37952
+  bin/killtest                              50544
+  bin/lazy                                  41960
+  bin/ls                                    41184
+  bin/lsblk                                 38432
+  bin/lspci                                 38328
+  bin/mem                                   38704
+  bin/mkdir                                 37960
+  bin/mmap                                  42864
+  bin/mv                                    39240
+  bin/pipetest                              64880
+  bin/poweroff                              37560
+  bin/ps                                    38576
+  bin/rm                                    37976
+  bin/segv                                  37432
+  bin/seq                                   38608
+  bin/spawntest                             52552
+  bin/spin                                  38200
+  bin/sync                                  37656
+  bin/ted                                   50872
+  bin/tee                                   39096
+  bin/tide                                  51232
+  bin/tsh                                   78120
+  bin/ttytest                               39168
+  bin/ulibtest                              48416
+  bin/uptime                                37592
+  bin/wc                                    39816
+  bin/yes                                   38320
+  etc/exectest.sh                             141
+  etc/motd                                     59
+  etc/shtest.sh                              3301
+  etc/ted.cmds                                101
+  etc/ted.cmds2                                21
+  etc/tide.moves                               27
+[TEST] initrd: 52 files, 1992983 bytes of data, /etc/motd ok, crc32 verified
+acpi: rev 2 XSDT with 6 tables: FACP APIC HPET MCFG WAET BGRT
+interrupts on: apic mode, tick 100 Hz from lapic
+[TEST] acpi: 6 tables, madt: 1 cpu(s), 1 ioapic(s), lapic fee00000, 5 isa overrides, irq0->gsi2
+[TEST] apic: lapic id 0 ver 14, ioapic 24 pins, 8259 fully masked
+[TEST] timer source: lapic (625712 counts/tick at div 16)
+tsc: ~2613407 kHz
+[TEST] timer: 50 ticks in 500 ms
+[TEST] timer: sleep_ms(120) -> 120 ms
+pci 00:00.0 8086:29c0 class 06.00.00 host-bridge irq 255
+pci 00:01.0 1234:1111 class 03.00.00 vga irq 255
+pci 00:1f.0 8086:2918 class 06.01.00 isa-bridge irq 255
+pci 00:1f.2 8086:2922 class 01.06.01 sata irq 10
+pci 00:1f.3 8086:2930 class 0c.05.00 smbus irq 10
+[TEST] pci: 5 devices, host bridge 8086:29c0, ahci 8086:2922 at 00:1f.2
+ahci: version 1.0, ports implemented 3f
+ahci: disk 0 on port 0: "QEMU HARDDISK", 1032192 sectors (516096 KiB)
+ahci: disk 1 on port 2: "QEMU HARDDISK", 64 sectors (32 KiB)
+ahci: disk 2 on port 3: "QEMU HARDDISK", 8192 sectors (4096 KiB)
+[TEST] ahci: boot disk MBR 55aa ok
+[TEST] ahci: disk 1 on port 2 "QEMU HARDDISK" 64 sectors, lba 0/37/63 + 10..17 verified, bad requests rejected
+scheduler: main thread adopted, idle thread created
+[TEST] threads ok: interleaved 'A0B0A1B1A2B2', exit codes joined, stacks freed
+[TEST] sched preempt ok: 3 busy threads ran 12/12/10 ticks, 17 preemptions
+[TEST] sched sleep ok: 50 ms -> 50 ms, 100 ms -> 100 ms, woke in order
+[TEST] sync: mutex counter 300, 2 contended locks
+[TEST] sync ok: producer/consumer 2x1000 items, sum 301001000, spinlock irq-safe
+  tid name             state     ticks  switches
+    1 idle             ready         10        2
+    0 main             running        0        8
+vfs: ramfs root, 52 initrd files copied, 59 nodes
+[TEST] ramfs ok: files/dirs/devices, seek+append+holes, unlink while open, 59 nodes, no leaks
+fat: disk 2 mounted at /disk: FAT16, 8095 clusters of 512 bytes, 6 files
+[TEST] fat: /disk big.bin 100000 bytes (scattered clusters) verified in odd chunks + seek, nested dirs, empty file (238 sector reads, 252 cache hits)
+[TEST] fat: persist.txt + pdir/p2.txt written for the next boot
+[TEST] fat write: 20000-byte file in odd chunks + overwrite + hole, append, truncate, mkdir with 40 files (dir grows, long names), rename/EXDEV/ENOTEMPTY errors, all unlinked, 7885 clusters free (no leak), 808 sector writes
+user fault: pid 1 'ring3': invalid opcode (vector 6, error 0) at rip 400012 -> killed
+[TEST] ring3 ok: ran at cpl 3 (cs=23 ss=1b), user stack ok, #UD at 400012 trapped and killed
+[TEST] syscall write ok: hello from ring 3
+[TEST] syscall ok: getpid 2, write, sleep_ms, regs preserved, exit 1002
+[TEST] syscall bad args rejected: EFAULT x3, EBADF, ENOSYS
+user fault: pid 4 'priv': general protection (vector 13, error 0) at rip 400000 -> killed
+user fault: pid 5 'kread': page fault (vector 14, error 5) at rip 40000a cr2 ffffffff80100000 -> killed
+user fault: pid 6 'wcode': page fault (vector 14, error 7) at rip 400007 cr2 400000 -> killed
+[TEST] user faults isolated: #GP, kernel read #PF, code write #PF killed
+[TEST] user preempt ok: 2 ring-3 spinners in 220 ms, 10/12 irqs in ring 3, 6/7 switches
+[TEST] user processes freed: address spaces and frames back to baseline
+[TEST] elf hello ok: hello from an ELF program, pid 9, argc 3 'one' 'two words'
+[TEST] elf hello ok: hello from an ELF program, pid 10, argc 3 'one' 'two words'
+[TEST] user fs ok: open/read/write/lseek/readdir/stat/unlink from ring 3
+[TEST] ulibc ok: printf formats, brk, 3000 malloc/realloc/free ops, heap 1284 KiB in 1 free block(s)
+user fault: pid 13 'segv': page fault (vector 14, error 6) at rip 401ad7 cr2 0 -> killed
+[TEST] elf loader ok: /bin/hello exit 42, /bin/fstest + /bin/ulibtest passed, /bin/segv killed, ENOENT/EACCES/ENOEXEC rejected, no frames leaked
+[TEST] elf hello ok: hello from an ELF program, pid 15, argc 3 'from' 'spawntest'
+user fault: pid 22 'segv': page fault (vector 14, error 6) at rip 401ad7 cr2 0 -> killed
+[TEST] wait ok: spawn/wait exit codes, wait(-1) x4, ECHILD, getppid, fault status 142, chdir/getcwd
+[TEST] elf hello ok: hello from an ELF program, pid 28, argc 3 'from' 'spawntest'
+user fault: pid 35 'segv': page fault (vector 14, error 6) at rip 401ad7 cr2 0 -> killed
+[TEST] wait ok: spawn/wait exit codes, wait(-1) x4, ECHILD, getppid, fault status 142, chdir/getcwd
+[TEST] process tree ok: orphans reaped, 0 processes live, no frames leaked
+exectest: stage2 ok (pid 40), exec child
+exectest: stage2 ok (pid 44), exec child
+[TEST] exec ok: pid 44 ran exectest -> exectest stage2 -> child, exit 77, fds/cwd/children kept, no frames leaked
+spin: started (pid 49, 0 ms)
+[TEST] kill ok: spinner, sleeper (0 ms), waiter, self killed with 137; spawn fds redirect; proclist 2 procs; sysinfo
+fputest 1: ok, sum 1644884068/1e9
+fputest 2: ok, sum 1644884068/1e9
+[TEST] fpu ok: 2 processes kept xmm0-15/x87/double state over 515+515 switches, 1028 fxsaves
+[TEST] pipes ok: eof/epipe/ebadf, 108894 bytes seq->pipe, 3-stage pipeline, kill while blocked, emfile, pgid, rename, 63 spawns then EAGAIN; 14 pipes created
+pipetest took 180 ms
+[TEST] fuzz ok: 87862 calls, 20912 ok, 66950 errors (10395 ENOSYS, 23708 EFAULT), /fuzz removed, 250 ms
+[TEST] fuzz ok: 87899 calls, 20810 ok, 67089 errors (10336 ENOSYS, 23973 EFAULT), /fuzz removed, 250 ms
+[TEST] fuzz ok: 87899 calls, 20809 ok, 67090 errors (10336 ENOSYS, 23973 EFAULT), /fuzz removed, 260 ms
+[TEST] robustness ok: 3x100000 fuzzed syscalls, kernel heap consistent, no frames/nodes/pipes leaked, 115265 pipe bytes moved so far
+demo: test pattern up
+fbdev: printed while hidden
+[TEST] fbdev ok: 1024x768, 1 blits, released at exit, console repainted, frames back
+selftest: 19 unit tests
+  [ ok ] pmm_alloc_free (kernel/selftest/unit_sys.c)
+  [ ok ] heap_basic (kernel/selftest/unit_sys.c)
+  [ ok ] vmm_mmio_uncached (kernel/selftest/unit_sys.c)
+  [ ok ] acpi_tables (kernel/selftest/unit_sys.c)
+  [ ok ] irq_routing (kernel/selftest/unit_sys.c)
+  [ ok ] sync_primitives (kernel/selftest/unit_sys.c)
+  [ ok ] string_mem (kernel/selftest/unit_lib.c)
+  [ ok ] string_str (kernel/selftest/unit_lib.c)
+  [ ok ] kprintf_format (kernel/selftest/unit_lib.c)
+  [ ok ] ksyms_lookup (kernel/selftest/unit_lib.c)
+  [ ok ] backtrace_chain (kernel/selftest/unit_lib.c)
+  [ ok ] vfs_path_edge_cases (kernel/fs/vfs_selftest.c)
+  [ ok ] vfs_getpath (kernel/fs/vfs_selftest.c)
+  [ ok ] vfs_rename (kernel/fs/vfs_selftest.c)
+  [ ok ] pipe_ring_buffer (kernel/fs/vfs_selftest.c)
+  [ ok ] initrd_crc32 (kernel/fs/initrd_selftest.c)
+  [ ok ] initrd_rejects_corruption (kernel/fs/initrd_selftest.c)
+  [ ok ] user_address_space (kernel/proc/proc_selftest.c)
+  [ ok ] elf_loader_validation (kernel/proc/elf_selftest.c)
+[TEST] selftest 19/19 passed
+keyboard: ps/2 ready
+[TEST] kbd: waiting for input
+[TEST] kbd: got 'hi T!'
+[TEST] tty: waiting for input
+abx c
+zz  ok go
+[TEST] tty read ok: 'abc', 'ok go' in 2 reads, backspace, ^U, ^D eof
+[TEST] tty ok: 2 lines, 3 chars erased, 1 eof
+[TEST] kprintf ok
+fb console: 85x38 cells
+[TEST] fb: console ok
++ # tsh script run by the kernel's shell test (make test). Every output line is
++ # checked by a marker in tests/expected.txt.
++ echo "script says" hi   # quotes group words, comments are ignored
+script says hi
++ cd /etc
++ pwd
+/etc
++ ls /etc
+  exectest.sh                   141
+  motd                           59
+  shtest.sh                    3301
+  ted.cmds                      101
+  ted.cmds2                      21
+  tide.moves                     27
++ cat /etc/motd
+Welcome to TernOS, a small seabird of an operating system.
++ cd /nowhere
+tsh: cd: /nowhere: not found
++ status
+1
++ /bin/segv
+user fault: pid 142 'segv': page fault (vector 14, error 6) at rip 401ad7 cr2 0 -> killed
+tsh: /bin/segv: killed (exception 14)
++ status
+142
++ nosuchprog
+tsh: nosuchprog: not found
++ uptime
+up 6.560 s
++ echo -n "no newline, "
+no newline, + echo done
+done
++ # Day 9 session: redirection, file tools, ps/mem/kill
++ mkdir /work
++ echo "first line" > /work/f.txt
++ echo second >>/work/f.txt
++ cat /work/f.txt
+first line
+second
++ wc < /work/f.txt
+2 3 18
++ wc /work/f.txt > /work/count 2> /work/err
++ cat /work/count
+2 3 18 /work/f.txt
++ ls /work
+  f.txt                          18
+  count                          19
+  err                             0
++ rm /work/f.txt
++ rm /work
+rm: /work: directory not empty
++ rm /work/count /work/err /work
++ ls /work
+ls: /work: not found
++ cat < /nowhere
+tsh: /nowhere: not found
++ echo >
+tsh: missing file name after redirection
++ mkdir /etc
+mkdir: /etc: already exists
++ ps
+  PID  PPID STATE    TIME HEAP NAME
+  138     0 block   0.04    0 tsh
+  159   138 run     0.00    0 ps
++ mem
+phys: 261072 KiB total, 16100 KiB used, 244972 KiB free
+heap: 6264 KiB mapped, 2989 KiB used, 3274 KiB free
+ramfs: 75 nodes, 3019584 bytes of file data
+sched: 2 processes, 4 threads, 1969 switches, 47 preemptions
+pipes: 0 open, 2156 created, 124363 bytes moved
+fork: 22 forks, 242 pages shared, 44 copied, 0 reused, 0 frames shared now
++ kill 99999
+kill: 99999: no such process
++ status
+1
++ # Day 10 session: pipelines, seq/grep/head/yes/tee, cp/mv
++ seq 1 300 | grep 7 | wc
+57 57 208
++ yes tern | head -n 3
+tern
+tern
+tern
++ mkdir /w2
++ seq 5 | tee /w2/nums | grep -v 3
+1
+2
+4
+5
++ cat /w2/nums | wc
+5 5 10
++ cp /w2/nums /w2/copy
++ mv /w2/copy /w2/moved
++ ls /w2
+  nums                           10
+  moved                          10
++ mv /w2 /w2/inner
+mv: /w2 -> /w2/inner: can't move a directory into itself
++ head -n 2 /w2/moved
+1
+2
++ grep -c 4 < /w2/moved
+1
++ seq 3 | nosuchprog | wc
+tsh: nosuchprog: not found
+tsh: wait failed
++ status
+127
++ echo a | cd /
+tsh: cd: builtins can't be used in a pipeline
++ echo a | | wc
+tsh: empty pipeline stage
++ echo "a|b" | wc
+1 1 4
++ rm /w2/nums /w2/moved /w2
++ # Day 12 session: background jobs, jobs/fg/wait, exec
++ spin 400 &
+[1] 183
++ jobs
+[1] running  183  spin 400
++ echo "prompt is back"
+spin: started (pid 183, 400 ms)
+prompt is back
++ wait
+[1] done  spin 400
++ seq 3 | wc > /bgout &
+[1] 185
++ wait
+[1] done  seq 3 | wc > /bgout
++ cat /bgout
+3 3 6
++ rm /bgout
++ child exit 4 &
+[1] 189
++ wait
+[1] exit 4  child exit 4
++ status
+4
++ fg
+tsh: fg: no such job
++ cd / &
+tsh: cd: builtins can't run in the background
++ &
+tsh: & without a command
++ tsh /etc/exectest.sh
++ # run by /etc/shtest.sh: the exec builtin replaces this shell
++ echo before exec
+before exec
++ exec nosuchprog
+tsh: exec: nosuchprog: not found
++ exec echo replaced by exec
+replaced by exec
++ status
+0
++ # builtins with redirection (dup/dup2 in the shell)
++ cd /bin
++ pwd > /bout
++ help >> /bout
++ cd /
++ grep jobs: < /bout
+jobs: prog &  (background)  jobs  fg [%N]  wait
++ grep -c / /bout
+3
++ pwd > /nodir/x
+tsh: /nodir/x: not found
++ echo "console is back"
+console is back
++ rm /bout
++ # Day 13 session: builtins as pipeline stages
++ cd /etc
++ pwd | wc
+1 1 5
++ cd /
++ child exit 66
++ status | grep 6
+66
++ help | grep pipelines:
+pipelines: prog1 | prog2 | ...  (e.g. ls /bin | grep t | wc; pwd/status/help/jobs too)
++ spin 300 &
+[1] 200
++ jobs | grep running
+spin: started (pid 200, 300 ms)
+[1] running  200  spin 300
++ wait
+[1] done  spin 300
++ echo x | pwd | tee /pout | wc
+1 1 2
++ cat /pout
+/
++ rm /pout
++ help | nosuchprog
+tsh: nosuchprog: not found
++ pwd | wc &
+tsh: pwd: builtins can't run in the background
++ echo b | exit 3 | wc
+tsh: exit: builtins can't be used in a pipeline
++ echo "builtin pipes done"
+builtin pipes done
++ ls /disk
+  hello.txt                      25
+  docs/
+  big.bin                    100000
+  empty.txt                       0
+  filler.dat                   1536
+  persist.txt                    46
+  pdir/
++ cat /disk/docs/deep/nest.txt
+nested ok
++ cat /disk/docs/readme.txt | grep -c line
+1
++ echo saved on the fat disk > /disk/notes.txt
++ echo second line >> /disk/notes.txt
++ cat /disk/notes.txt | wc
+2 7 34
++ mkdir /disk/shdir
++ cp /disk/hello.txt /disk/shdir/copy.txt
++ cat /disk/shdir/copy.txt
+Hello from a FAT16 disk!
++ # Day 24: long names and mv on /disk
++ echo x > /disk/a-name-that-is-far-too-long-for-the-vfs-of-ternos-56b.txt
+tsh: /disk/a-name-that-is-far-too-long-for-the-vfs-of-ternos-56b.txt: name too long
++ mv /disk/hello.txt /etc/h.txt
+mv: /disk/hello.txt -> /etc/h.txt: cross-device (between RAM and /disk)
++ mv /disk/notes.txt "/disk/shdir/My Long Notes.txt"
++ mv /disk/shdir "/disk/Shell Dir"
++ ls "/disk/Shell Dir"
+  copy.txt                       25
+  My Long Notes.txt              34
++ cat "/disk/Shell Dir/My Long Notes.txt" | wc
+2 7 34
++ rm "/disk/Shell Dir/copy.txt"
++ rm "/disk/Shell Dir/My Long Notes.txt"
++ rm "/disk/Shell Dir"
++ ted /disk/ted.txt < /etc/ted.cmds
+ted: /disk/ted.txt: new file
+1	first line
+2	second line
+3	third line
+3
+27
+? invalid address
+? unknown command
++ cat /disk/ted.txt
+title
+line one
+second line
++ ted /disk/ted.txt < /etc/ted.cmds2
+ted: /disk/ted.txt: 3 lines, 27 bytes
+27
++ cat /disk/ted.txt | wc
+3 4 27
++ rm /disk/ted.txt
++ tide 7 < /etc/tide.moves
+tide: seed 7 (island 0), collect 3 shells, then reach L. wasd . ? m q
+tide: level 0, move 0, shells 0/3
+  ~~~~3*8L9975
+  ~~~147899986
+  ~~1359999997
+  ~~1479999999
+  ~~1@699*9999
+  ~~~157799998
+  ~~~~346798*5
+  ~~~~24569865
+tide: hint d (22 moves to win)
+tide: shell! 1/3
+tide: the sea rises to 1
+tide: shell! 2/3
+tide: the sea rises to 2
+tide: the sea rises to 3
+tide: shell! 3/3
+tide: the sea rises to 4
+tide: level 4, move 22, shells 3/3
+  ~~~~~58@9975
+  ~~~~~7899986
+  ~~~~59999997
+  ~~~~79999999
+  ~~~~69999999
+  ~~~~57799998
+  ~~~~~~679875
+  ~~~~~~569865
+tide: WON seed 7 in 22 moves, 3/3 shells, tide 4
++ echo ......xq | tide 7
+tide: seed 7 (island 0), collect 3 shells, then reach L. wasd . ? m q
+tide: level 0, move 0, shells 0/3
+  ~~~~3*8L9975
+  ~~~147899986
+  ~~1359999997
+  ~~1479999999
+  ~~1@699*9999
+  ~~~157799998
+  ~~~~346798*5
+  ~~~~24569865
+tide: the sea rises to 1
+tide: unknown key 'x'
+tide: gave up after 6 moves
++ echo wwww........................ | tide 7
+tide: seed 7 (island 0), collect 3 shells, then reach L. wasd . ? m q
+tide: level 0, move 0, shells 0/3
+  ~~~~3*8L9975
+  ~~~147899986
+  ~~1359999997
+  ~~1479999999
+  ~~1@699*9999
+  ~~~157799998
+  ~~~~346798*5
+  ~~~~24569865
+tide: splash, that is water
+tide: the sea rises to 1
+tide: level 1, move 5, shells 0/3
+  ~~~~3*8L9975
+  ~~~@47899986
+  ~~~359999997
+  ~~~479999999
+  ~~~3699*9999
+  ~~~~57799998
+  ~~~~346798*5
+  ~~~~24569865
+tide: DROWNED at move 5 with 0/3 shells
++ tide 7 extra
+usage: tide [SEED]
++ # Day 20: demand paging
++ lazy
+lazy: brk +4096 KiB -> 0 new pages mapped, 0 frames used
+lazy: touched 1024 heap pages -> 1024 new pages mapped, 0 bad
+lazy: syscall buffer in lazy page ok
+lazy: 128-deep recursion -> stack grew by 129 pages
+lazy: brk shrink freed 1025 frames
++ status
+0
++ lazy guard
+lazy: recursing until the guard page
+user fault: pid 241 'lazy': page fault (vector 14, error 6) at rip 401db8 cr2 7fffffefdff0 (stack overflow: guard page) -> killed
+tsh: lazy: killed (exception 14)
++ status
+142
++ # Day 21: anonymous mmap/munmap
++ mmap
+mmap: 1024 KiB at 100000000000 -> 0 pages mapped
+mmap: touched 256 pages -> 256 mapped, 0 bad
+mmap: read() into lazy mmap page -> 16
+mmap: munmap middle 64 pages -> 64 pages freed
+mmap: outer parts intact, 0 bad
+mmap: next small map reuses the hole
+mmap: bad args -> -22 -22 -22
+mmap: all unmapped -> 0 pages, frames back to start (0)
++ mmap after
+mmap: wrote 42, unmapping and touching again
+user fault: pid 243 'mmap': page fault (vector 14, error 6) at rip 401db1 cr2 100000000000 -> killed
+tsh: mmap: killed (exception 14)
++ status
+142
++ mmap ro
+mmap: read-only page reads 0, writing
+user fault: pid 244 'mmap': page fault (vector 14, error 7) at rip 401fa1 cr2 100000000064 -> killed
+tsh: mmap: killed (exception 14)
++ status
+142
++ # Day 22: copy-on-write fork
++ forktest
+forktest: child pid 247 ppid 245, fork shared 267 pages using 13 frames (shared)
+forktest: child value 2, buffer 0 bad, wrote 16 pages -> 16 copies
+forktest: parent value 1, child exit 7, buffer 0 bad, pipe 'via pipe' (8)
+forktest: parent rewrote 256 pages after child exit -> 0 copies, reused
+forktest: 2x100 fork/exit rounds -> frames back to start (0, 0; kernel heap grew 0, 0 pages)
+forktest: deep stack 64 frames -> sum 106, stack pages copied on write
+forktest: fork+exec -> 'exec from child', exit 0
+forktest: under memory pressure 4/4 forks failed -> ENOMEM (-12), after munmap fork exit 5, frames ok
+forktest: value 3, cow fork ok
++ status
+0
++ mem
+phys: 261072 KiB total, 16100 KiB used, 244972 KiB free
+heap: 6264 KiB mapped, 2989 KiB used, 3274 KiB free
+ramfs: 75 nodes, 3019584 bytes of file data
+sched: 2 processes, 4 threads, 2545 switches, 52 preemptions
+pipes: 0 open, 2182 created, 126781 bytes moved
+fork: 313 forks, 112457 pages shared, 902 copied, 846 reused, 0 frames shared now
++ # Day 25: system information programs
++ df
+Type    Size(KiB)  Used(KiB) Avail(KiB) Use%  Mounted on
+ramfs      261072      16100     244972   7%  /
+fat16        4047        105       3942   3%  /disk
++ seq 1 20000 > /disk/dfbig.txt
++ df /disk
+Type    Size(KiB)  Used(KiB) Avail(KiB) Use%  Mounted on
+fat16        4047        211       3836   6%  /disk
++ sync
+sync: 1 volume flushed
++ rm /disk/dfbig.txt
++ df /disk/hello.txt /dev/null
+Type    Size(KiB)  Used(KiB) Avail(KiB) Use%  Mounted on
+fat16        4047        105       3942   3%  /disk
+ramfs      261072      16100     244972   7%  /
++ lspci
+00:00.0 8086:29c0 class 060000 host-bridge  irq 255
+00:01.0 1234:1111 class 030000 vga          irq 255
+00:1f.0 8086:2918 class 060100 isa-bridge   irq 255
+00:1f.2 8086:2922 class 010601 sata         irq 10
+00:1f.3 8086:2930 class 0c0500 smbus        irq 10
+lspci: 5 devices
++ lsblk
+NAME   PORT    SECTORS   SIZE  MODEL                    MOUNT
+disk0     0    1032192  504 M  QEMU HARDDISK            -
+disk1     2         64   32 K  QEMU HARDDISK            -
+disk2     3       8192 4096 K  QEMU HARDDISK            /disk
+lsblk: 3 disks
++ echo hello, ternos | hexdump
+00000000  68 65 6c 6c 6f 2c 20 74  65 72 6e 6f 73 0a        |hello, ternos.|
+0000000e
++ hexdump -n 20 /bin/echo
+00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|
+00000010  02 00 3e 00                                       |..>.|
+00000014
++ hexdump -s 4 -n 4 /disk/hello.txt
+00000004  6f 20 66 72                                       |o fr|
+00000008
++ hexdump /dev/zero -n 64
+00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+00000040
++ # Day 26: FS stress vs. a RAM model, full disk (ENOSPC)
++ fsstress 600 26
+fsstress: 600 ops (create 83, write 36, append 41, unlink 76, rename 25, check 334), 0 mismatches
+fsstress: disk full after 3900 KiB -> write -28 (ENOSPC ok), size ok, 0 clusters free, next write -28
+fsstress: after unlink all clusters back (7806 -> 7806)
+fsstress: cleanup -> free clusters equal (7885, start 7885); fs stress ok
++ # Day 27: fault isolation during disk I/O (kill / segv with open fds / EFAULT)
++ diskfault
+diskfault: writer killed during I/O (status 137) -> 96 whole chunks, data ok
+user fault: pid 468 'diskfault': page fault (vector 14, error 6) at rip 40252a cr2 0 -> killed
+diskfault: child faulted with 3 open files (status 142) -> 3/3 complete, unlinked
+diskfault: write from half-unmapped buffer -> -14, file size 0, still alive
+diskfault: cleanup -> free clusters equal (7885, start 7885); fault isolation ok
++ status
+0
++ status
+0
++ df /disk
+Type    Size(KiB)  Used(KiB) Avail(KiB) Use%  Mounted on
+fat16        4047        105       3942   3%  /disk
++ ls -l /disk
+-     68       25  hello.txt
+d     69        2  docs/
+-     73   100000  big.bin
+-     74        0  empty.txt
+-     75     1536  filler.dat
+-     76       46  persist.txt
+d     77        3  pdir/
+total 7 entries, 101607 bytes
++ ls -l /etc/motd
+-     55       59  /etc/motd
++ ls /disk
+  hello.txt                      25
+  docs/
+  big.bin                    100000
+  empty.txt                       0
+  filler.dat                   1536
+  persist.txt                    46
+  pdir/
++ cat /disk/hello.txt
+Hello from a FAT16 disk!
++ cp /disk/hello.txt /hcopy
++ cat /hcopy
+Hello from a FAT16 disk!
++ rm /hcopy
++ exit 5
+[TEST] shell script ok: exit 5
+tsh: TernOS shell. Type 'help' for commands.
+tern:/$ echo hi from tsh
+hi from tsh
+tern:/$ cd /etc
+tern:/etc$ pwd
+/etc
+tern:/etc$ spin 20000
+spin: started (pid 479, 20000 ms)
+^C
+tsh: spin: interrupted
+tern:/etc$ status
+130
+tern:/etc$ yes | /bin/spin 30000
+spin: started (pid 481, 30000 ms)
+^C
+tsh: yes: interrupted
+tsh: /bin/spin: interrupted
+tern:/etc$ status
+130
+tern:/etc$ spin 600 &
+[1] 482
+tern:/etc$ spin: started (pid 482, 600 ms)
+jobs
+[1] running  482  spin 600
+tern:/etc$ wait
+[1] done  spin 600
+tern:/etc$ exit 3
+tsh: bye
+[TEST] shell ok: interactive session, exit 3
+[TEST] all done
