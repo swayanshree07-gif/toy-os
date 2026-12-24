@@ -1,5 +1,7 @@
 # TernOS
 
+[![tests](https://github.com/swayanshree07-gif/toy-os/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/swayanshree07-gif/toy-os/actions/workflows/tests.yml)
+
 TernOS is an original hobby operating system for x86-64, written from scratch in C and
 assembly. It boots through UEFI and GRUB (Multiboot2) into a higher-half kernel with paging,
 preemptive multitasking, ring-3 processes with copy-on-write `fork`/`exec`, a writable FAT16
