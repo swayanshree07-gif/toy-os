@@ -36,7 +36,7 @@ bool vmm_translate(uint64_t pml4, uint64_t va, uint64_t *pa, uint64_t *flags);
 /* Map device registers (uncached, NX) into the kernel MMIO window; NULL on failure. */
 void *vmm_map_mmio(uint64_t pa, uint64_t size);
 
-/* ---- user address spaces (Day 15) ----
+/* ---- user address spaces ----
  * A user PML4 shares the kernel half (entries 256..511 point at the kernel's PDPTs);
  * the lower half belongs to the process and every frame mapped there is owned by it. */
 #define USER_TOP 0x0000800000000000ull     /* first non-canonical lower-half address */
@@ -52,7 +52,7 @@ bool vmm_user_range_ok(uint64_t pml4, uint64_t va, uint64_t len, bool write);
 /* Number of pages mapped in the lower half (for tests/diagnostics). */
 uint64_t vmm_user_pages(uint64_t pml4);
 
-/* ---- copy-on-write (Day 22) ----
+/* ---- copy-on-write ----
  * Clone the lower half of pml4: every present user page is shared (frame reference
  * +1); writable pages become read-only + PTE_COW in both spaces. Returns the new PML4
  * or 0 if out of memory (nothing leaks; the parent keeps working). */

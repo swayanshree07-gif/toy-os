@@ -1,4 +1,4 @@
-/* /bin/demo: "tern flight", a framebuffer animation (Day 11 session).
+/* /bin/demo: "tern flight", a framebuffer animation.
  *   demo [frames]   take over the screen and animate (default 300 frames, 0 = until ^C)
  *   demo --test     checks of the framebuffer syscalls, then shows a fixed test pattern
  *                   for a moment and exits without releasing (the kernel must clean up)

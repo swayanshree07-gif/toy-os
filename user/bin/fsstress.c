@@ -1,4 +1,4 @@
-/* /bin/fsstress [ops] [seed] (Day 26): FAT robustness test on /disk.
+/* /bin/fsstress [ops] [seed]: FAT robustness test on /disk.
  * 1. Random create/truncate/write-at/append/unlink/rename/read on NF files in
  *    /disk/stress, checked against a RAM model after every read and at the end.
  * 2. Full disk: one file is written until write() fails with -ENOSPC; the partial

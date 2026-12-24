@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks docs/ARCHITECTURE.md against the sources (Day 29):
+"""Checks docs/ARCHITECTURE.md against the sources:
 system call table vs kernel/include/syscall_nr.h, memory map constants vs the headers,
 program table vs user/bin/*.c. Prints DOCS OK or the differences and exits 1."""
 import re, sys, os, glob

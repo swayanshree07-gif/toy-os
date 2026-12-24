@@ -1,4 +1,4 @@
-/* /bin/spawntest: spawn/wait/getppid/chdir/getcwd from ring 3 (plan Day 21).
+/* /bin/spawntest: spawn/wait/getppid/chdir/getcwd from ring 3.
  * Exits 0 if every check passes, otherwise with the number of the failed check. */
 #include "tern.h"
 

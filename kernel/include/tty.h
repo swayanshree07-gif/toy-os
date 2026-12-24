@@ -1,6 +1,6 @@
 #ifndef TERN_TTY_H
 #define TERN_TTY_H
-/* Console TTY (Day 22): reading /dev/console.
+/* Console TTY: reading /dev/console.
  *
  * Input comes from the PS/2 keyboard and the COM1 serial port (so `make run-headless`
  * can be typed into). Canonical line discipline: characters are echoed and collected

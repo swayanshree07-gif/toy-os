@@ -1,4 +1,4 @@
-/* Boot-time tests for ring 3, system calls and user fault isolation (Days 15-16). */
+/* Boot-time tests for ring 3, system calls and user fault isolation. */
 #include "proc.h"
 #include "sched.h"
 #include "vmm.h"

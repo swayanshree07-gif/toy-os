@@ -8,7 +8,7 @@
 #define PX_W (CELL_W * CON_SCALE)
 #define PX_H (CELL_H * CON_SCALE)
 
-/* Shadow copy of the screen text (Day 11 session): while a user program owns the
+/* Shadow copy of the screen text: while a user program owns the
  * framebuffer (con_suspend), output only goes here, and con_resume() repaints from it.
  * Screens with more cells than this use only the top-left CON_MAX_COLS x CON_MAX_ROWS. */
 #define CON_MAX_COLS 200

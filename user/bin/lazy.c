@@ -1,4 +1,4 @@
-/* /bin/lazy (Day 20): demand-paging check. Grows the heap by 4 MiB with brk and shows
+/* /bin/lazy: demand-paging check. Grows the heap by 4 MiB with brk and shows
  * that no frames are used until pages are touched, then recurses ~512 KiB deep so the
  * stack grows on demand. `lazy guard` recurses without end and must be killed at the
  * stack guard page. */

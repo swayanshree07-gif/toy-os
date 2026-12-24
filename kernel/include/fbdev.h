@@ -1,6 +1,6 @@
 #ifndef TERN_FBDEV_H
 #define TERN_FBDEV_H
-/* User-program access to the framebuffer (SYS_fbinfo/fbacquire/fbblit), Day 11 session. */
+/* User-program access to the framebuffer (SYS_fbinfo/fbacquire/fbblit). */
 #include <stdint.h>
 #include "syscall_nr.h"
 

@@ -10,7 +10,7 @@
 #define SYS_yield     3     /* yield() -> 0 */
 #define SYS_sleep_ms  4     /* sleep_ms(ms) -> 0 */
 #define SYS_uptime_ms 5     /* uptime_ms() -> ms since boot */
-/* Day 18: files. Paths are NUL-terminated, relative to the process's cwd. */
+/* Files. Paths are NUL-terminated, relative to the process's cwd. */
 #define SYS_open      6     /* open(path, flags) -> fd */
 #define SYS_close     7     /* close(fd) -> 0 */
 #define SYS_read      8     /* read(fd, buf, len) -> bytes (0 = end of file) */
@@ -22,7 +22,7 @@
 #define SYS_fstat     14    /* fstat(fd, struct tern_stat *) -> 0 */
 #define SYS_brk       15    /* brk(addr) -> new break; brk(0) queries. Heap grows up from
                                the end of the program image, max USER_HEAP_MAX bytes */
-/* Day 21: processes */
+/* Processes */
 #define SYS_spawn     16    /* spawn(path, argv, fds) -> child pid. argv: NULL-terminated
                                array (max 32 entries, 2 KiB of strings); NULL = no
                                arguments. fds: NULL, or int[3] giving the child's fds 0-2:
@@ -34,7 +34,7 @@
 #define SYS_getppid   18    /* getppid() -> parent pid, 0 if none (orphan / kernel) */
 #define SYS_chdir     19    /* chdir(path) -> 0 */
 #define SYS_getcwd    20    /* getcwd(buf, size) -> length (without NUL) */
-/* Day 9 session (plan Days 24-26): signals-lite, system information */
+/* Signals-lite, system information */
 #define SYS_kill      21    /* kill(pid) -> 0; the process exits with TERN_EXIT_KILLED the
                                next time it would return to ring 3 (blocking tty reads,
                                wait and sleep are interrupted). -ESRCH if no such process */
@@ -44,7 +44,7 @@
 #define SYS_sysinfo   23    /* sysinfo(struct tern_sysinfo *) -> 0 */
 #define SYS_proclist  24    /* proclist(struct tern_procinfo *buf, max) -> number of
                                processes (fills at most max entries) */
-/* Day 10 session: pipes, process groups, rename */
+/* Pipes, process groups, rename */
 #define SYS_pipe      25    /* pipe(int fds[2]) -> 0; fds[0] = read end, fds[1] = write end */
 #define SYS_setpgid   26    /* setpgid(pid, pgid) -> 0. pid 0 = self; pid must be the caller
                                or one of its children; pgid 0 = pid. Every process starts
@@ -52,7 +52,7 @@
                                kills every process in it */
 #define SYS_getpgid   27    /* getpgid(pid) -> pgid (pid 0 = self) */
 #define SYS_rename    28    /* rename(from, to) -> 0 (POSIX semantics, see vfs.h) */
-/* Day 11 session: framebuffer access for user programs, and power off */
+/* Framebuffer access for user programs, and power off */
 #define SYS_fbinfo    29    /* fbinfo(struct tern_fbinfo *) -> 0, -ENODEV without a framebuffer */
 #define SYS_fbacquire 30    /* fbacquire(1) takes the framebuffer (the text console stops
                                drawing; -EBUSY if another process has it); fbacquire(0)
@@ -60,7 +60,7 @@
 #define SYS_fbblit    31    /* fbblit(const struct tern_fbblit *) -> 0; owner only (-EPERM).
                                Pixels are 0x00RRGGBB; the kernel converts if needed. */
 #define SYS_poweroff  32    /* poweroff() -> ACPI S5 (QEMU exits); -EIO if that failed */
-/* Day 12 session */
+/* Session */
 #define SYS_exec      33    /* exec(path, argv) replaces the program of the calling process
                                (same pid, parent, pgid, fds, cwd); argv as for spawn. Does
                                not return on success; on failure nothing has changed */
@@ -74,7 +74,7 @@
                                gets a copy-on-write copy of the address space, the same
                                open files (shared offsets), cwd, brk, mmap regions and
                                process group; fresh FPU state */
-/* Day 25: file system and device information */
+/* File system and device information */
 #define SYS_statfs    39    /* statfs(path, struct tern_statfs *) -> 0 */
 #define SYS_sync      40    /* sync() -> number of disk volumes flushed (FAT + disk cache) */
 #define SYS_pcilist   41    /* pcilist(struct tern_pcidev *buf, max) -> devices (fills <= max) */
@@ -153,10 +153,10 @@ struct tern_sysinfo {
     uint64_t procs, threads;                 /* live processes / kernel threads */
     uint64_t switches, preemptions;          /* scheduler counters since boot */
     uint64_t vfs_nodes, vfs_bytes;           /* RAM FS nodes and file data bytes */
-    uint64_t pipes_live, pipes_created, pipe_bytes;  /* Day 10 session */
-    uint64_t demand_faults;                  /* Day 20: lazy pages mapped since boot */
-    uint64_t user_pages;                     /* Day 20: pages mapped in the caller */
-    uint64_t forks, cow_shared;              /* Day 22: forks, pages shared by them */
+    uint64_t pipes_live, pipes_created, pipe_bytes;
+    uint64_t demand_faults;                  /* lazy pages mapped since boot */
+    uint64_t user_pages;                     /* pages mapped in the caller */
+    uint64_t forks, cow_shared;              /* forks, pages shared by them */
     uint64_t cow_copies, cow_reuses;         /* COW faults that copied / just re-enabled W */
     uint64_t frames_shared;                  /* frames with more than one owner now */
 };
@@ -202,7 +202,7 @@ struct tern_procinfo {
     uint64_t ticks;          /* timer ticks spent running */
     uint64_t mem_pages;      /* user heap pages (brk) */
     char name[24];
-    int32_t pgid;            /* process group (Day 10 session) */
+    int32_t pgid;            /* process group */
     uint32_t reserved2;
 };
 #endif

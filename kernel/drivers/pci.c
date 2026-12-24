@@ -1,4 +1,4 @@
-/* PCI enumeration (Day 13 session, start of re-plan session 14).
+/* PCI enumeration.
  * Config mechanism #1: write the address (enable bit, bus, device, function, dword
  * offset) to 0xCF8, then read/write the dword at 0xCFC. The scan starts at bus 0 and
  * follows PCI-to-PCI bridges (class 06/04) into their secondary bus, so it only visits

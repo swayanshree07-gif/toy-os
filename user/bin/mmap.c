@@ -1,4 +1,4 @@
-/* /bin/mmap (Day 21): anonymous mmap/munmap check. Maps 1 MiB lazily, touches it, punches
+/* /bin/mmap: anonymous mmap/munmap check. Maps 1 MiB lazily, touches it, punches
  * a hole with munmap (splitting the region), reuses the hole, then frees everything and
  * compares frame counts. `mmap after` touches memory after munmap and must be killed;
  * `mmap ro` writes to a read-only mapping and must be killed. */

@@ -1,4 +1,4 @@
-/* Framebuffer access for user programs (Day 11 session).
+/* Framebuffer access for user programs.
  * One process at a time may own the screen. While it does, the text console keeps its
  * text only in its shadow buffer; when the owner releases it (or exits, faults or is
  * killed: proc_exit calls fbdev_release_by) the console repaints everything.

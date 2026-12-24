@@ -1,4 +1,4 @@
-/* /bin/diskfault (Day 27): fault isolation during disk I/O on /disk.
+/* /bin/diskfault: fault isolation during disk I/O on /disk.
  * 1. A child writes 4 KiB chunks to a FAT file in a loop; the parent kills it while it
  *    is writing. The file must hold a whole number of intact chunks.
  * 2. A child opens three files, writes them and then dereferences NULL with every fd

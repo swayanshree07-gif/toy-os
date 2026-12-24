@@ -1,4 +1,4 @@
-/* Boot-time tests for the VFS + RAM FS (Day 18). */
+/* Boot-time tests for the VFS + RAM FS. */
 #include "vfs.h"
 #include "initrd.h"
 #include "heap.h"
@@ -174,7 +174,7 @@ KTEST(vfs_getpath) {
     KEXPECT(vfs_unlink(NULL, "/gp") == 0);
 }
 
-/* Day 10 session: rename keeps an open file usable and moves a held cwd-like dir. */
+/* Rename keeps an open file usable and moves a held cwd-like dir. */
 KTEST(vfs_rename) {
     int err = 0;
     struct vfs_stats s0, s1;

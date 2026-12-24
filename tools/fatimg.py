@@ -2,7 +2,7 @@
 """fatimg: TernOS's own FAT16 disk image tool (no mtools needed).
 
 Superfloppy FAT16 images (no partition table, 512-byte sectors, 8.3 names plus VFAT
-long file names since Day 24), the same
+long file names), the same
 layout the kernel's /disk driver (kernel/fs/fat.c) mounts.
 
   fatimg.py mkfs  IMG [SECTORS] [LABEL]   new empty FAT16 image (default 8192 sectors)

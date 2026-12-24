@@ -123,8 +123,8 @@ boot() {
     fi
 }
 
-# FAT disk checks on the host with the own image tool tools/fatimg.py (Day 17; it is
-# cross-checked against mtools in PROGRESS.md, but the suite no longer needs mtools):
+# FAT disk checks on the host with the own image tool tools/fatimg.py (it is
+# cross-checked against mtools, but the suite no longer needs mtools):
 # mcheck <description> <command...>
 FATIMG="python3 -I $here/../tools/fatimg.py"
 mcheck() {
@@ -132,7 +132,7 @@ mcheck() {
     if "$@" > "$BUILD/fatimg.out" 2>&1; then echo "  PASS  host: $what"
     else echo "  FAIL  host: $what"; cat "$BUILD/fatimg.out"; overall=1; fi
 }
-# Both positive boots share one writable copy of the FAT disk (Day 16): boot "test"
+# Both positive boots share one writable copy of the FAT disk: boot "test"
 # writes persist.txt + pdir/p2.txt, the host reads them with fatimg, boot "test-pic"
 # must read them back (and removes them), then the host checks they are gone.
 cp "$BUILD/fatdisk.img" "$BUILD/fatdisk-rw.img"
@@ -143,7 +143,7 @@ for img in test test-pic; do
     if [ "$img" = test ]; then
         mcheck "fatimg get /persist.txt" bash -c "$FATIMG get '$rw' /persist.txt | grep -q 'read back by boot 2'"
         mcheck "fatimg get /pdir/p2.txt" bash -c "$FATIMG get '$rw' /pdir/p2.txt | grep -q 'second file in a new directory'"
-        mcheck "fatimg get long name renamed into pdir (Day 24)" bash -c \
+        mcheck "fatimg get long name renamed into pdir" bash -c \
             "[ \"\$($FATIMG get '$rw' '/pdir/Long Persisted Name.txt')\" = 'renamed long name' ]"
         mcheck "fatimg ls shows the moved long-named directory" bash -c \
             "$FATIMG ls '$rw' /pdir -R | grep -qx 'f Moved Dir 2/Note In Moved Dir.md 5'"

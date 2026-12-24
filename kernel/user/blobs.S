@@ -1,4 +1,4 @@
-/* Ring-3 test programs, before there is an ELF loader (Day 19): flat, position-
+/* Ring-3 test programs, before there is an ELF loader: flat, position-
  * independent code blobs that the kernel copies to USER_CODE_BASE. They only use
  * rip-relative addressing and system calls (syscall_nr.h). They live in .rodata:
  * the kernel never executes them, it only copies the bytes. */
@@ -11,7 +11,7 @@
 
     .section .rodata.userblobs, "a"
 
-/* Day 15: proves it runs in ring 3, then traps back with #UD (killed, code 128+6). */
+/* Proves it runs in ring 3, then traps back with #UD (killed, code 128+6). */
 BLOB(ring3)
     movl %cs, %eax
     movl %ss, %ebx
@@ -21,7 +21,7 @@ BLOB(ring3)
     ud2
 BLOB_END(ring3)
 
-/* Day 16: getpid, write, register preservation, sleep; exits with pid + 1000. */
+/* Getpid, write, register preservation, sleep; exits with pid + 1000. */
 BLOB(hello)
     SYSCALL(SYS_getpid)
     movq %rax, %r12

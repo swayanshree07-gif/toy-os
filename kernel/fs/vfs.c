@@ -237,7 +237,7 @@ int vfs_rename(struct vnode *cwd, const char *from, const char *to) {
         if (old->type != VN_DIR && src->type == VN_DIR) { err = -ENOTDIR; goto out; }
         if (old->type == VN_DIR && old->children) { err = -ENOTEMPTY; goto out; }
     }
-    if (disk) {                                     /* same FAT volume (Day 24) */
+    if (disk) {                                     /* same FAT volume */
         char nm[VFS_NAME_MAX + 1];
         memcpy(nm, name, nlen); nm[nlen] = 0;
         if (old && d->ops->unlink && (err = d->ops->unlink(d, old))) goto out;
@@ -498,7 +498,7 @@ void vfs_get_stats(struct vfs_stats *s) {
     mutex_unlock(&vfs_lock);
 }
 
-/* Day 25: statfs / sync. RAM nodes report physical memory (the RAM FS lives in the
+/* Statfs / sync. RAM nodes report physical memory (the RAM FS lives in the
  * kernel heap), FAT nodes their volume's clusters. */
 int vfs_statfs(struct vnode *v, struct tern_statfs *st) {
     memset(st, 0, sizeof *st);

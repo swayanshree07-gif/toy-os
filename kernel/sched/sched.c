@@ -52,7 +52,7 @@ void sched_fpu_reset_current(void) {
 
 /* ---- kernel stacks: [guard page][KSTACK_PAGES pages] in the KMAP area ----
  * Slots come from a bump pointer; freed slots are kept on a small free list and
- * reused (Day 23: without reuse every ~100 threads needed a fresh page-table frame
+ * reused (without reuse every ~100 threads needed a fresh page-table frame
  * that was never returned, a slow leak found by the 2x100 fork test). The frames
  * are returned to the PMM on free. */
 #define KSTACK_AREA (KMAP_BASE + (1ull << 30))   /* below 1 GiB is used by mm tests */

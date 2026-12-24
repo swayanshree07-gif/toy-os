@@ -13,7 +13,7 @@ nosuchprog
 uptime
 echo -n "no newline, "
 echo done
-# Day 9 session: redirection, file tools, ps/mem/kill
+# Redirection, file tools, ps/mem/kill
 mkdir /work
 echo "first line" > /work/f.txt
 echo second >>/work/f.txt
@@ -33,7 +33,7 @@ ps
 mem
 kill 99999
 status
-# Day 10 session: pipelines, seq/grep/head/yes/tee, cp/mv
+# Pipelines, seq/grep/head/yes/tee, cp/mv
 seq 1 300 | grep 7 | wc
 yes tern | head -n 3
 mkdir /w2
@@ -51,7 +51,7 @@ echo a | cd /
 echo a | | wc
 echo "a|b" | wc
 rm /w2/nums /w2/moved /w2
-# Day 12 session: background jobs, jobs/fg/wait, exec
+# Background jobs, jobs/fg/wait, exec
 spin 400 &
 jobs
 echo "prompt is back"
@@ -78,7 +78,7 @@ grep -c / /bout
 pwd > /nodir/x
 echo "console is back"
 rm /bout
-# Day 13 session: builtins as pipeline stages
+# Builtins as pipeline stages
 cd /etc
 pwd | wc
 cd /
@@ -104,7 +104,7 @@ cat /disk/notes.txt | wc
 mkdir /disk/shdir
 cp /disk/hello.txt /disk/shdir/copy.txt
 cat /disk/shdir/copy.txt
-# Day 24: long names and mv on /disk
+# Long names and mv on /disk
 echo x > /disk/a-name-that-is-far-too-long-for-the-vfs-of-ternos-56b.txt
 mv /disk/hello.txt /etc/h.txt
 mv /disk/notes.txt "/disk/shdir/My Long Notes.txt"
@@ -123,22 +123,22 @@ tide 7 < /etc/tide.moves
 echo ......xq | tide 7
 echo wwww........................ | tide 7
 tide 7 extra
-# Day 20: demand paging
+# Demand paging
 lazy
 status
 lazy guard
 status
-# Day 21: anonymous mmap/munmap
+# Anonymous mmap/munmap
 mmap
 mmap after
 status
 mmap ro
 status
-# Day 22: copy-on-write fork
+# Copy-on-write fork
 forktest
 status
 mem
-# Day 25: system information programs
+# System information programs
 df
 seq 1 20000 > /disk/dfbig.txt
 df /disk
@@ -151,9 +151,9 @@ echo hello, ternos | hexdump
 hexdump -n 20 /bin/echo
 hexdump -s 4 -n 4 /disk/hello.txt
 hexdump /dev/zero -n 64
-# Day 26: FS stress vs. a RAM model, full disk (ENOSPC)
+# FS stress vs. a RAM model, full disk (ENOSPC)
 fsstress 600 26
-# Day 27: fault isolation during disk I/O (kill / segv with open fds / EFAULT)
+# Fault isolation during disk I/O (kill / segv with open fds / EFAULT)
 diskfault
 status
 status

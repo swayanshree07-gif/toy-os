@@ -252,7 +252,7 @@ struct process *proc_spawn_elf_fds(const char *path, const char *const *argv,
     return p;
 }
 
-/* exec (Day 12 session): build the new image in a fresh address space; only once that
+/* exec: build the new image in a fresh address space; only once that
  * has fully worked is the old one dropped, so a failed exec returns to the caller
  * untouched. pid, parent, children, pgid, fds and cwd stay. */
 int proc_exec(const char *path, const char *const *argv, struct regs *r) {
@@ -314,7 +314,7 @@ __attribute__((noreturn)) void proc_exit(int code) {
     kassert(p);
     irq_enable();                 /* closing files may take the VFS mutex */
     proc_release_files(p);
-    fbdev_release_by(p->pid);     /* give the screen back to the console (Day 11) */
+    fbdev_release_by(p->pid);     /* give the screen back to the console */
     irq_disable();
     /* Children outlive us as orphans; those that already exited go to the reaper now,
      * the others when they exit. */
@@ -405,7 +405,7 @@ int proc_wait_child(int pid, int *code, bool nohang) {
     return cpid;
 }
 
-/* ---- demand paging (Day 20) ---- */
+/* ---- demand paging ---- */
 static uint64_t demand_faults;
 uint64_t proc_demand_faults(void) { return demand_faults; }
 
@@ -429,7 +429,7 @@ bool proc_demand_fault(uint64_t va) {
     return true;
 }
 
-/* ---- anonymous mmap (Day 21) ---- */
+/* ---- anonymous mmap ---- */
 #define TERN_PROT_WRITE 2
 long proc_mmap(uint64_t len, uint64_t prot) {
     struct process *p = proc_current();
@@ -505,7 +505,7 @@ __attribute__((noreturn)) void proc_user_fault(struct regs *r) {
     proc_exit(PROC_FAULT_EXIT_BASE + (int)r->vector);
 }
 
-/* ---- kill (Day 9 session) ---- */
+/* ---- kill ---- */
 int proc_kill(int pid, int code) {
     uint64_t f = irq_save();
     struct process *p = all_procs;
@@ -589,7 +589,7 @@ unsigned proc_list(struct tern_procinfo *out, unsigned max) {
     return n;
 }
 
-/* ---- copy-on-write fork (Day 22) ---- */
+/* ---- copy-on-write fork ---- */
 bool proc_cow_fault(uint64_t va) {
     struct process *p = proc_current();
     if (!p || p->exited || !p->pml4) return false;

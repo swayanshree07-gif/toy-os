@@ -1,4 +1,4 @@
-/* Pipes (Day 10 session): an anonymous device vnode with a ring buffer. The read end
+/* Pipes: an anonymous device vnode with a ring buffer. The read end
  * is an O_RDONLY file on it, the write end an O_WRONLY file; when the last reference
  * to an end's file goes away (vnode_ops.close) the other side is woken so it sees end
  * of file / EPIPE. The vnode (and the buffer) is freed when both ends are closed.

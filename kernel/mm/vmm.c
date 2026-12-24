@@ -49,7 +49,7 @@ static uint64_t *walk(uint64_t pml4, uint64_t va, int leaf, bool create, uint64_
 
 static bool is_current(uint64_t pml4) { return (read_cr3() & PTE_ADDR) == pml4; }
 /* Must the TLB entry for va be flushed after changing pml4's mapping? The upper half
- * is shared by all address spaces, so it is live whatever CR3 holds (Day 23 fix: a
+ * is shared by all address spaces, so it is live whatever CR3 holds (fix: a
  * reused kernel-stack slot hit a stale entry when a process space was loaded). */
 static bool tlb_live(uint64_t pml4, uint64_t va) { return va >= 0xffff800000000000ull || is_current(pml4); }
 
@@ -249,7 +249,7 @@ uint64_t vmm_user_pages(uint64_t pml4) {
     return n;
 }
 
-/* ---- copy-on-write fork (Day 22) ---- */
+/* ---- copy-on-write fork ---- */
 static struct vmm_cow_stats cow_stats;
 const struct vmm_cow_stats *vmm_cow_stats(void) { return &cow_stats; }
 

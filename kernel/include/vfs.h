@@ -1,6 +1,6 @@
 #ifndef TERN_VFS_H
 #define TERN_VFS_H
-/* Virtual file system (Day 18).
+/* Virtual file system.
  *
  * One tree of vnodes rooted at "/". Directories and regular files live in the RAM
  * file system (ramfs.c): file contents are kmalloc'd buffers that grow on write.
@@ -41,7 +41,7 @@ struct vnode_ops {
     int (*truncate)(struct vnode *v);                        /* disk files: size -> 0 */
     int (*create)(struct vnode *dir, struct vnode *child);   /* disk directories */
     int (*unlink)(struct vnode *dir, struct vnode *child);
-    /* disk nodes: move src's on-disk entry to directory newdir as `name` (Day 24) */
+    /* disk nodes: move src's on-disk entry to directory newdir as `name` */
     int (*rename)(struct vnode *src, struct vnode *newdir, const char *name);
     /* optional, used instead of read/write when set: the open file is passed (pipes
      * need to know which end) */
@@ -128,13 +128,13 @@ void pipe_get_stats(struct pipe_stats *s);
 
 /* FAT16 from an AHCI disk, mounted at `path` (fat.c). The directory tree is built in
  * the VFS at mount time; file contents are read from the disk on demand. Writable
- * (Day 16): write/append/truncate, create, mkdir, unlink go straight to the disk.
+ *: write/append/truncate, create, mkdir, unlink go straight to the disk.
  * Returns files mounted or a negative errno (-ENODEV: no FAT16 file system on it). */
 int fat_mount(int disk, const char *path);
 int fat_find_disk(void);       /* first AHCI disk with a FAT16 boot sector, or -ENODEV */
 struct fat_stats { uint64_t sector_reads, cache_hits, sector_writes, free_clusters; };
 void fat_get_stats(struct fat_stats *s);
-/* Day 25. Called with the VFS lock held (through vfs_statfs / vfs_sync). */
+/* Called with the VFS lock held (through vfs_statfs / vfs_sync). */
 bool fat_statfs_locked(struct vnode *v, struct tern_statfs *st);   /* false: not FAT */
 int fat_sync_all_locked(void);               /* volumes flushed or -EIO */
 const char *fat_mount_of_disk(int disk);     /* mount path or NULL */
