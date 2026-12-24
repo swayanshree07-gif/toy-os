@@ -45,7 +45,7 @@ TernOS [0-9.]+ booting
 \[TEST\] wait ok: spawn/wait exit codes, wait\(-1\) x4, ECHILD, getppid, fault status 142, chdir/getcwd
 \[TEST\] exec ok: pid [0-9]+ ran exectest -> exectest stage2 -> child, exit 77, fds/cwd/children kept, no frames leaked
 \[TEST\] process tree ok: orphans reaped, [0-9]+ processes live, no frames leaked
-# Day 9 session: kill, interrupted waits, spawn fds, proclist/sysinfo, FPU state
+# Kill, interrupted waits, spawn fds, proclist/sysinfo, FPU state
 \[TEST\] kill ok: spinner, sleeper \([0-9]+ ms\), waiter, self killed with 137; spawn fds redirect; proclist [0-9]+ procs; sysinfo
 ^fputest 1: ok, sum 1644[0-9]+/1e9
 ^fputest 2: ok, sum 1644[0-9]+/1e9
@@ -55,7 +55,7 @@ TernOS [0-9.]+ booting
 \[TEST\] fpu ok: 2 processes kept xmm0-15/x87/double state over [0-9]+\+[0-9]+ switches, [0-9]+ fxsaves
 \[TEST\] tty read ok: 'abc', 'ok go' in 2 reads, backspace, \^U, \^D eof
 \[TEST\] tty ok: 2 lines, 3 chars erased, 1 eof
-# Day 23/24: shell script /etc/shtest.sh (output lines start at column 0)
+# Shell script /etc/shtest.sh (output lines start at column 0)
 ^\+ echo "script says" hi
 ^script says hi
 ^/etc.?$
@@ -91,7 +91,7 @@ TernOS [0-9.]+ booting
 ^ramfs: [0-9]+ nodes
 ^sched: [0-9]+ processes, [0-9]+ threads
 ^kill: 99999: no such process
-# Day 10 session: pipelines in the shell script
+# Pipelines in the shell script
 ^57 57 208
 ^tern
 ^\+ seq 5 \| tee /w2/nums \| grep -v 3
@@ -106,7 +106,7 @@ TernOS [0-9.]+ booting
 ^tsh: empty pipeline stage
 ^1 1 4
 ^pipes: [0-9]+ open, [0-9]+ created, [0-9]+ bytes moved
-# Day 12 session: background jobs and exec in the script
+# Background jobs and exec in the script
 ^\[1\] [0-9]+.?$
 ^\[1\] running +[0-9]+ +spin 400
 ^prompt is back
@@ -126,7 +126,7 @@ TernOS [0-9.]+ booting
 ^3.?$
 ^tsh: /nodir/x: not found
 ^console is back
-# Day 13 session: builtins as pipeline stages
+# Builtins as pipeline stages
 ^1 1 5.?$
 ^66.?$
 ^pipelines: prog1 .*pwd/status/help/jobs too
@@ -138,7 +138,7 @@ TernOS [0-9.]+ booting
 ^tsh: exit: builtins can't be used in a pipeline
 ^builtin pipes done
 \[TEST\] shell script ok: exit 5
-# Day 23: interactive shell typed by the harness
+# Interactive shell typed by the harness
 tern:/\$ echo hi from tsh
 ^hi from tsh
 tern:/etc\$ pwd
@@ -165,12 +165,12 @@ tern:/etc\$ exit 3
 ^nested ok
 ^2 7 34[[:space:]]*$
 ^tsh: /disk/a-name-that-is-far-too-long-for-the-vfs-of-ternos-56b.txt: name too long
-# Day 24: mv within /disk (long names, a directory), listing shows the long name
+# Mv within /disk (long names, a directory), listing shows the long name
 ^  My Long Notes.txt +34
 ^mv: .*cross-device
 ^Hello from a FAT16 disk!
 ^  big.bin +100000
-# Day 18: ted line editor driven by /etc/ted.cmds and /etc/ted.cmds2 (shtest.sh)
+# Ted line editor driven by /etc/ted.cmds and /etc/ted.cmds2 (shtest.sh)
 ^ted: /disk/ted.txt: new file
 ^2	second line
 ^3.?$
@@ -181,7 +181,7 @@ tern:/etc\$ exit 3
 ^title.?$
 ^line one.?$
 ^27.?$
-# Day 19: tide grid game, seed 7 (solution found with the host build: cc -DTIDE_HOST)
+# Tide grid game, seed 7 (solution found with the host build: cc -DTIDE_HOST)
 ^tide: seed 7 \(island 0\), collect 3 shells
 ^  ~~1@699\*9999.?$
 ^tide: hint d \(22 moves to win\)
@@ -193,7 +193,7 @@ tern:/etc\$ exit 3
 ^tide: splash, that is water
 ^tide: DROWNED at move 5 with 0/3 shells
 ^usage: tide \[SEED\]
-# Day 20: demand paging (/bin/lazy from shtest.sh)
+# Demand paging (/bin/lazy from shtest.sh)
 ^lazy: brk \+4096 KiB -> 0 new pages mapped, 0 frames used
 ^lazy: touched 1024 heap pages -> 1024 new pages mapped, 0 bad
 ^lazy: syscall buffer in lazy page ok
@@ -202,7 +202,7 @@ tern:/etc\$ exit 3
 ^lazy: recursing until the guard page
 user fault: pid [0-9]+ 'lazy': page fault \(vector 14, error 6\) at rip [0-9a-f]+ cr2 7fffffefdf[0-9a-f]+ \(stack overflow: guard page\) -> killed
 ^tsh: lazy: killed \(exception 14\)
-# Day 21: anonymous mmap/munmap (/bin/mmap from shtest.sh)
+# Anonymous mmap/munmap (/bin/mmap from shtest.sh)
 ^mmap: 1024 KiB at 100000[0-9a-f]+ -> 0 pages mapped
 ^mmap: touched 256 pages -> 256 mapped, 0 bad
 ^mmap: read\(\) into lazy mmap page -> 16
@@ -216,20 +216,20 @@ user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 6\) at rip [0-9a-f]
 ^tsh: mmap: killed \(exception 14\)
 ^mmap: read-only page reads 0, writing
 user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 7\) at rip [0-9a-f]+ cr2 100000[0-9a-f]+ -> killed
-# Day 22: copy-on-write fork (/bin/forktest from shtest.sh)
+# Copy-on-write fork (/bin/forktest from shtest.sh)
 ^forktest: child pid [0-9]+ ppid [0-9]+, fork shared [0-9]+ pages using [0-9]+ frames \(shared\)
 ^forktest: child value 2, buffer 0 bad, wrote 16 pages -> 16 copies
 ^forktest: parent value 1, child exit 7, buffer 0 bad, pipe 'via pipe' \(8\)
 ^forktest: parent rewrote 256 pages after child exit -> 0 copies, reused
 ^forktest: 2x100 fork/exit rounds -> frames back to start \(0, 0; kernel heap grew [0-9]+, [0-9]+ pages\)
-# Day 23: fork polish (stack COW, fork+exec, ENOMEM under memory pressure)
+# Fork polish (stack COW, fork+exec, ENOMEM under memory pressure)
 ^forktest: deep stack 64 frames -> sum 106, stack pages copied on write
 ^forktest: fork\+exec -> 'exec from child', exit 0
 ^forktest: under memory pressure 4/4 forks failed -> ENOMEM \(-12\), after munmap fork exit 5, frames ok
 ^forktest: value 3, cow fork ok
-# Day 23: tsh starts programs with fork+exec (mem shows the shell's forks; no COW sharing left over)
+# Tsh starts programs with fork+exec (mem shows the shell's forks; no COW sharing left over)
 ^fork: [1-9][0-9]* forks, [0-9]+ pages shared, [0-9]+ copied, [0-9]+ reused, 0 frames shared now
-# Day 25: df, sync, lspci, lsblk, hexdump, ls -l (from shtest.sh)
+# Df, sync, lspci, lsblk, hexdump, ls -l (from shtest.sh)
 ^Type    Size\(KiB\)  Used\(KiB\) Avail\(KiB\) Use%  Mounted on
 ^ramfs +[1-9][0-9]+ +[0-9]+ +[1-9][0-9]+ +[0-9]+%  /[[:space:]]*$
 ^fat16 +40[0-9][0-9] +1[0-9][0-9] +3[0-9]{3} +[0-9]%  /disk[[:space:]]*$
@@ -249,12 +249,12 @@ user fault: pid [0-9]+ 'mmap': page fault \(vector 14, error 7\) at rip [0-9a-f]
 ^d +[0-9]+ +[0-9]+  docs/[[:space:]]*$
 ^total [0-9]+ entries, [0-9]+ bytes
 ^- +[0-9]+ +59  /etc/motd[[:space:]]*$
-# Day 26: /bin/fsstress on /disk (host fsck of the image follows in run_tests.sh)
+# /bin/fsstress on /disk (host fsck of the image follows in run_tests.sh)
 ^fsstress: 600 ops \(create [0-9]+, write [0-9]+, append [0-9]+, unlink [0-9]+, rename [0-9]+, check [0-9]+\), 0 mismatches
 ^fsstress: disk full after [0-9]+ KiB -> write -28 \(ENOSPC ok\), size ok, [0-9]+ clusters free, next write -28
 ^fsstress: after unlink all clusters back
 ^fsstress: cleanup -> free clusters equal \([0-9]+, start [0-9]+\); fs stress ok
-# Day 27: /bin/diskfault — fault isolation during disk I/O (host fsck follows)
+# /bin/diskfault — fault isolation during disk I/O (host fsck follows)
 ^diskfault: writer killed during I/O \(status [0-9]+\) -> [1-9][0-9]* whole chunks, data ok
 ^diskfault: child faulted with 3 open files \(status 142\) -> 3/3 complete, unlinked
 ^diskfault: write from half-unmapped buffer -> (-14, file size 0|4096, file size 4096), still alive

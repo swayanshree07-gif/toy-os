@@ -1,4 +1,4 @@
-/* /bin/ttytest: reads the console through the TTY line discipline (plan Day 22).
+/* /bin/ttytest: reads the console through the TTY line discipline.
  * The test harness types:  "abx<BS>c<Enter>", "zz<Ctrl-U>ok go<Enter>", "<Ctrl-D>".
  * Expected reads: "abc\n", then "ok go\n" in two parts (small buffer), then EOF. */
 #include "tern.h"

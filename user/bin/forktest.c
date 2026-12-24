@@ -1,4 +1,4 @@
-/* /bin/forktest (Day 22): copy-on-write fork check.
+/* /bin/forktest: copy-on-write fork check.
  * - a 64-page buffer is dirtied, then fork(): the pages are shared, not copied, so the
  *   fork costs only page tables and a few frames;
  * - parent and child write the same variable and each sees its own value;
@@ -89,7 +89,7 @@ int main(void) {
            si.cow_reuses - r0 >= NPAGES - 16 ? "reused" : "NOT reused");
     (void)copies0;
 
-    /* Day 23: 100 fork/exit rounds, twice; the first batch may grow kernel tables
+    /* 100 fork/exit rounds, twice; the first batch may grow kernel tables
      * (heap, pid slots), the second must leave the frame count unchanged. */
     long lost[2], heapg[2];
     for (int b = 0; b < 2; b++) {
@@ -111,7 +111,7 @@ int main(void) {
     printf("forktest: 2x100 fork/exit rounds -> frames %s (%ld, %ld; kernel heap grew %ld, %ld pages)\n",
            lost[0] == 0 && lost[1] == 0 ? "back to start" : "LEAKED", lost[0], lost[1], heapg[0], heapg[1]);
 
-    /* Day 23: deep stack shared at fork; both sides rewrite it */
+    /* Deep stack shared at fork; both sides rewrite it */
     snap();
     uint64_t c2 = si.cow_copies;
     int sum = deep(64, 0);
@@ -163,7 +163,7 @@ int main(void) {
     int s4 = -1;
     if (c4 > 0) wait(c4, &s4);
     snap();
-    /* the region's page tables stay until exit (see Day 21), plus kernel heap growth */
+    /* the region's page tables stay until exit, plus kernel heap growth */
     long lostp = (long)(f1 - si.frames_free) - (long)((si.heap_mapped - h1) / 4096) - (long)(np / 512 + 3);
     printf("forktest: under memory pressure %d/4 forks failed -> %s (%d), after munmap fork exit %d, frames %s\n",
            failed, okf == 0 ? "ENOMEM" : "some ran", failed ? -12 : 0, s4,

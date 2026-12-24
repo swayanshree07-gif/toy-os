@@ -1,4 +1,4 @@
-/* Tests for the ELF loader and C user programs from the initrd (Day 19). */
+/* Tests for the ELF loader and C user programs from the initrd. */
 #include "proc.h"
 #include "vmm.h"
 #include "pmm.h"

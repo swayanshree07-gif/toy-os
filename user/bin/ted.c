@@ -1,4 +1,4 @@
-/* /bin/ted [FILE]: a small ed-style line editor (Day 18, own code).
+/* /bin/ted [FILE]: a small ed-style line editor (own code).
  *
  * Commands are read one per line from standard input (the console or a redirected
  * file). An optional address range comes first:

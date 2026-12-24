@@ -3,7 +3,7 @@
 /* Memory layout and physical/virtual address helpers.
  *
  * Virtual address map (48-bit canonical):
- *   0x0000000000000000 - 0x00007FFFFFFFFFFF   user space (Day 15+); unmapped in the kernel
+ *   0x0000000000000000 - 0x00007FFFFFFFFFFF   user space; unmapped in the kernel
  *   0xFFFF800000000000 - ...                  HHDM: direct map of physical memory
  *                                             (0 .. max(4 GiB, top of RAM), 2 MiB pages, NX)
  *   0xFFFFFF0000000000 - 0xFFFFFF0FFFFFFFFF   kernel dynamic mappings: tests below +512 MiB,

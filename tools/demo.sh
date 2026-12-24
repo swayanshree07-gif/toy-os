@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Day 30: scripted end-to-end demo of TernOS (`make demo`).
+# Scripted end-to-end demo of TernOS (`make demo`).
 # Boots the release ISO headless with a throwaway copy of the user disk, types a short
 # shell session (files, pipes, a disk write, ps/df/uptime), takes PNG screenshots of the
 # framebuffer with QEMU's `screendump` (console session, then /bin/demo animation), powers
@@ -34,9 +34,9 @@ keys_for() {
 STAGES=(
     "tsh: TernOS shell|cat /disk/welcome.txt"
     "built on the host|ls /disk"
-    "welcome.txt|echo hello from day 30 > /disk/notes/day30.txt"
-    "day30.txt|cat /disk/notes/day30.txt"
-    "^hello from day 30|ls /bin | wc"
+    "welcome.txt|echo hello from the demo > /disk/notes/demo.txt"
+    "demo.txt|cat /disk/notes/demo.txt"
+    "^hello from the demo|ls /bin | wc"
     "^ *[0-9]+ +[0-9]+ +[0-9]+|ps"
     "PID|df /disk"
     "free|uptime"
@@ -78,14 +78,14 @@ fail=0
 check() { if grep -qaE -- "$1" "$log"; then echo "  PASS  $1"; else echo "  FAIL  $1"; fail=1; fi; }
 [ "$status" = 0 ] && echo "  PASS  qemu exit status 0 (ACPI poweroff)" || { echo "  FAIL  qemu exit status $status"; fail=1; }
 for m in "^fat: disk [0-9] mounted at /disk" "^This image was built on the host" \
-         "^hello from day 30" "^ *[0-9]+ +[0-9]+ +[0-9]+" "PID" "free" "up " \
+         "^hello from the demo" "^ *[0-9]+ +[0-9]+ +[0-9]+" "PID" "free" "up " \
          "^demo: 150 frames" "^poweroff: bye"; do
     check "$m"
 done
-if [ "$(python3 -I tools/fatimg.py get "$OUT/disk.img" /notes/day30.txt 2>/dev/null)" = "hello from day 30" ] &&
+if [ "$(python3 -I tools/fatimg.py get "$OUT/disk.img" /notes/demo.txt 2>/dev/null)" = "hello from the demo" ] &&
    python3 -I tools/fatimg.py fsck "$OUT/disk.img" > /dev/null; then
-    echo "  PASS  host: fatimg reads /notes/day30.txt back, fsck clean"
-else echo "  FAIL  host: day30.txt / fsck"; fail=1; fi
+    echo "  PASS  host: fatimg reads /notes/demo.txt back, fsck clean"
+else echo "  FAIL  host: demo.txt / fsck"; fail=1; fi
 grep -qa "KERNEL PANIC" "$log" && { echo "  FAIL  kernel panic"; fail=1; }
 for s in console animation; do
     if [ -s "$OUT/$s.ppm" ]; then

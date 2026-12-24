@@ -1,5 +1,5 @@
 /* /bin/pipetest: ring-3 checks for pipes, process groups, rename and the process
- * limit (Day 10 session). Exit code = number of the first failed check (0 = ok);
+ * limit. Exit code = number of the first failed check (0 = ok);
  * prints one summary line at the end. */
 #include "tern.h"
 

@@ -132,7 +132,7 @@ int vsnprintf(char *buf, size_t size, const char *fmt, va_list ap) {
             n = (int)strlen(s);
             if (prec >= 0 && n > prec) n = prec;
             break;
-        case 'f': case 'F': {                 /* Day 12 session */
+        case 'f': case 'F': {
             double v = va_arg(ap, double);
             n = fmt_double(tmp, sizeof tmp, v, prec < 0 ? 6 : prec, &neg);
             s = tmp;

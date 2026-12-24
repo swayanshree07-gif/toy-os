@@ -37,18 +37,18 @@ static inline uint64_t uptime_ms(void)                    { return (uint64_t)SC0
 static inline long brk(uintptr_t addr)                    { return SC1(SYS_brk, addr); }
 #define PROT_READ  1
 #define PROT_WRITE 2
-/* Day 21: anonymous memory; returns the address, or a negative errno (check < 0) */
+/* Anonymous memory; returns the address, or a negative errno (check < 0) */
 static inline long mmap(size_t len, int prot)             { return SC2(SYS_mmap, len, prot); }
 static inline int fork(void)                              { return (int)SC0(SYS_fork); }
 static inline int munmap(void *addr, size_t len)          { return (int)SC2(SYS_munmap, addr, len); }
-/* Day 21: processes */
+/* Processes */
 static inline int spawn(const char *path, const char *const *argv) { return (int)SC3(SYS_spawn, path, argv, 0); }
 /* fds[3]: our fd to give the child as its fd 0/1/2, or -1 for the console */
 static inline int spawn_fds(const char *path, const char *const *argv, const int *fds) { return (int)SC3(SYS_spawn, path, argv, fds); }
 static inline int wait(int pid, int *status)              { return (int)SC2(SYS_wait, pid, status); }
 /* flags: TERN_WNOHANG = return 0 at once if no matching child has exited yet */
 static inline int waitpid(int pid, int *status, int flags) { return (int)SC3(SYS_wait, pid, status, flags); }
-/* Day 12 session: replace this program; returns only on failure (negative errno) */
+/* Replace this program; returns only on failure (negative errno) */
 static inline int exec(const char *path, const char *const *argv) { return (int)SC2(SYS_exec, path, argv); }
 static inline int dup(int fd)                             { return (int)SC1(SYS_dup, fd); }
 static inline int dup2(int fd, int newfd)                 { return (int)SC2(SYS_dup2, fd, newfd); }
@@ -63,7 +63,7 @@ static inline int pipe(int fds[2])                        { return (int)SC1(SYS_
 static inline int setpgid(int pid, int pgid)              { return (int)SC2(SYS_setpgid, pid, pgid); }
 static inline int getpgid(int pid)                        { return (int)SC1(SYS_getpgid, pid); }
 static inline int rename(const char *a, const char *b)    { return (int)SC2(SYS_rename, a, b); }
-/* Day 11 session: framebuffer and power */
+/* Framebuffer and power */
 static inline int fbinfo(struct tern_fbinfo *fi)          { return (int)SC1(SYS_fbinfo, fi); }
 static inline int fbacquire(int on)                       { return (int)SC1(SYS_fbacquire, on); }
 static inline int fbblit(const struct tern_fbblit *b)     { return (int)SC1(SYS_fbblit, b); }

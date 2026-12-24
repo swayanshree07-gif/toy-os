@@ -40,7 +40,7 @@ enter_user:
     iretq
 
 /* noreturn void return_to_user(struct regs *r): restore a full register frame (the
- * layout syscall_entry builds) and iretq to ring 3. Used by fork's child (Day 22). */
+ * layout syscall_entry builds) and iretq to ring 3. Used by fork's child. */
     .global return_to_user
 return_to_user:
     cli

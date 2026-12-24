@@ -1,4 +1,4 @@
-/* /bin/fuzz [ITER] [SEED]: system-call fuzzer (plan Day 26 robustness). Calls random
+/* /bin/fuzz [ITER] [SEED]: system-call fuzzer. Calls random
  * system call numbers (including invalid ones) with arguments drawn from a pool of
  * nasty values: NULL, kernel addresses, non-canonical and unmapped addresses, pointers
  * just before the end of mapped memory, huge lengths, negative numbers and small fds.

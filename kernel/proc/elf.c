@@ -1,4 +1,4 @@
-/* ELF64 loader for user programs (Day 19).
+/* ELF64 loader for user programs.
  *
  * Accepts static, non-PIE x86-64 executables (ET_EXEC). Every PT_LOAD segment must lie
  * in [USER_CODE_BASE, USER_LOAD_TOP), be page-aligned in memory (user/linker.ld puts

@@ -1,4 +1,4 @@
-/* /bin/exectest: exec() and waitpid(WNOHANG) from ring 3 (Day 12 session).
+/* /bin/exectest: exec() and waitpid(WNOHANG) from ring 3.
  *   exectest                 checks failing execs and WNOHANG, then execs itself as
  *                            "exectest stage2 PID PPID FD CHILD"
  *   exectest stage2 ...      checks that pid, parent, fds, cwd and children survived and

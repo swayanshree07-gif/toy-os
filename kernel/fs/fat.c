@@ -1,19 +1,19 @@
-/* FAT16 file system on an AHCI disk (read: Day 15, write: Day 16), see vfs.h.
+/* FAT16 file system on an AHCI disk (read and write), see vfs.h.
  *
  * Only "superfloppy" volumes (boot sector at LBA 0, no partition table) with 512-byte
  * sectors. At mount the whole FAT is read into memory and the directory tree is copied
  * into the VFS: every directory becomes a ramfs directory and every file a VN_FILE whose
  * ops read the cluster chain from the disk on demand (so file data is never copied).
- * 8.3 names are shown in lower case; VFAT long file names (Day 24) are read and written
+ * 8.3 names are shown in lower case; VFAT long file names are read and written
  * (ASCII/Latin-1 only, up to VFS_NAME_MAX bytes). The volume label and deleted entries are
  * skipped. A one-sector cache serves sequential small reads.
  *
- * Writing (Day 16) is write-through: every write/truncate/create/mkdir/unlink updates
+ * Writing is write-through: every write/truncate/create/mkdir/unlink updates
  * the data sectors, the directory entry and the changed FAT sectors (in every FAT copy)
  * before it returns, then flushes the disk cache. New clusters are zeroed when they are
  * allocated (so holes read as zeros). A name that is not a lower-case 8.3 name gets LFN
  * entries plus a generated short alias (NAME~N.EXT). rename() within one volume moves
- * the entries (Day 24). No timestamps beyond a fixed date. */
+ * the entries. No timestamps beyond a fixed date. */
 #include "vfs.h"
 #include "ahci.h"
 #include "heap.h"
@@ -292,7 +292,7 @@ static void make_entry(uint8_t *e, const uint8_t name[11], uint8_t attr, uint16_
     e[26] = (uint8_t)first; e[27] = (uint8_t)(first >> 8);
 }
 
-/* ---- directory slots and long names (Day 24) ---- */
+/* ---- directory slots and long names ---- */
 
 /* Location of slot idx of directory `first` (0 = root). -ENOENT past the end. */
 static int slot_at(struct fatfs *fs, uint32_t first, uint32_t idx, uint64_t *lba, uint16_t *off) {
@@ -462,7 +462,7 @@ static int fat_create(struct vnode *dir, struct vnode *child) {
     if (child->type != VN_FILE && child->type != VN_DIR) return -EPERM;
     uint8_t e[32];
     int rc = 0;
-    static const uint8_t blank[11] = "           ";
+    static const uint8_t blank[12] = "           ";
     struct fatfile *ff = kzalloc(sizeof *ff);
     if (!ff) return -ENOMEM;
     ff->fs = fs;
@@ -470,7 +470,7 @@ static int fat_create(struct vnode *dir, struct vnode *child) {
         uint32_t c = alloc_cluster(fs);
         if (!c) { kfree(ff); fat_sync(fs); return -ENOSPC; }
         uint8_t sec[512] = {0};
-        static const uint8_t dot[11] = ".          ", dotdot[11] = "..         ";
+        static const uint8_t dot[12] = ".          ", dotdot[12] = "..         ";
         make_entry(sec, dot, 0x10, (uint16_t)c);
         make_entry(sec + 32, dotdot, 0x10, dn->first);
         if (write_sector(fs, cluster_lba(fs, c), sec)) rc = -EIO;

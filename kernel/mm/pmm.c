@@ -14,7 +14,7 @@
 #define MAX_RESERVED (4 + MB2_MAX_MODULES)
 
 static uint64_t *bitmap;           /* virtual (direct map) */
-/* Day 22: extra references per frame (copy-on-write sharing); 0 = one owner. Lives
+/* Extra references per frame (copy-on-write sharing); 0 = one owner. Lives
  * right after the bitmap in the same reserved block. */
 static uint16_t *extra_refs;
 static uint64_t shared_frames;     /* frames with extra_refs > 0 */
@@ -158,7 +158,7 @@ unsigned pmm_reserved(const struct pmm_range **out) {
     return nreserved;
 }
 
-/* ---- Day 22: reference counts for copy-on-write ---- */
+/* ---- Reference counts for copy-on-write ---- */
 void pmm_ref(uint64_t pa) {
     uint64_t f = pa >> PAGE_SHIFT;
     if ((pa & (PAGE_SIZE - 1)) || f >= nframes) panic("pmm_ref: bad address %lx", pa);

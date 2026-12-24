@@ -81,7 +81,7 @@ $(BUILD)/grub-%.cfg: boot/grub.cfg Makefile
 	@mkdir -p $(BUILD)
 	sed 's/@CMDLINE@/$(CMDLINE_$*)/' $< > $@
 
-# User programs (Day 19): static ELF64 executables, one per user/bin/*.c, linked with
+# User programs: static ELF64 executables, one per user/bin/*.c, linked with
 # crt0 + the user library at 4 MiB (user/linker.ld). User code may use x87/SSE: the
 # scheduler saves and restores FPU state per user thread (fxsave/fxrstor).
 UCFLAGS := --target=x86_64-elf -std=c11 -ffreestanding -fno-stack-protector -fno-pic \
@@ -121,7 +121,7 @@ $(BUILD)/esp-%/EFI/BOOT/BOOTX64.EFI: $(KERNEL) $(INITRD) $(BUILD)/grub-%.cfg
 	    "boot/grub/grub.cfg=$(BUILD)/grub-$*.cfg" "boot/ternos.elf=$(KERNEL)" \
 	    "boot/initrd.img=$(INITRD)"
 
-# Bootable ISO (Day 11 session; mtools is installed now, so grub-mkrescue works): GRUB EFI
+# Bootable ISO (mtools is installed now, so grub-mkrescue works): GRUB EFI
 # El Torito image + plain ISO 9660 tree with the kernel and initrd. Kernel cmdline "run"
 # (boots into the shell). Boot it with `make run-iso` or any UEFI machine/VM.
 ISO := $(BUILD)/ternos.iso
@@ -161,7 +161,7 @@ $(BUILD)/testdisk.img: tools/mktestdisk.py
 $(BUILD)/fatdisk.img: tools/mkfatdisk.py
 	@mkdir -p $(BUILD)
 	python3 tools/mkfatdisk.py $@
-# User disk made with the own image tool tools/fatimg.py (Day 17): `make disk` (re)builds
+# User disk made with the own image tool tools/fatimg.py: `make disk` (re)builds
 # build/userdisk.img from disk/ (the files you want on /disk); build/disk.img is a copy
 # that `make run` keeps between boots (`make fresh-disk` resets it).
 USERDISK_FILES := $(shell find disk -type f 2>/dev/null)

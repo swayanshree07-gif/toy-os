@@ -1,4 +1,4 @@
-/* AHCI SATA driver (Day 14 session = re-plan session 14). Polled, one command slot.
+/* AHCI SATA driver. Polled, one command slot.
  * The HBA registers (ABAR, PCI BAR5) are mapped uncached. Each used port gets one
  * physical frame: command list (1 KiB, slot 0 only) at +0, received-FIS area (256 B)
  * at +0x400, command table (header + 1 PRDT entry) at +0x500. Data goes through a

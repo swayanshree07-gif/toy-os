@@ -127,7 +127,7 @@ bool acpi_init(const struct boot_info *bi) {
     return true;
 }
 
-/* ---- S5 soft-off (Day 11 session) ----
+/* ---- S5 soft-off ----
  * PM1a/PM1b control blocks come from the FADT; SLP_TYP for S5 from the \_S5_ package in
  * the DSDT. Instead of an AML interpreter we scan for the byte pattern
  * "_S5_" PackageOp PkgLength NumElements <int> <int>, which is how firmware (and QEMU)

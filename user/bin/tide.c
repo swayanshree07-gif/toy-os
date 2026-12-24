@@ -1,4 +1,4 @@
-/* /bin/tide [SEED]: a small original grid puzzle (Day 19, own design).
+/* /bin/tide [SEED]: a small original grid puzzle (own design).
  *
  * You (@) stand on an island of heights 0..9 (shown as digits). The tide starts at
  * level 0 and rises by one every TIDE_EVERY moves; a cell is water (~) once its height

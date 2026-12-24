@@ -129,7 +129,7 @@ static int test_console(void) {
     return fails;
 }
 
-/* ---- Day 4: exceptions ---- */
+/* ---- Exceptions ---- */
 static volatile int trap_hits;
 static volatile uint64_t trap_rip;
 
@@ -195,7 +195,7 @@ static void test_exceptions(void) {
     kprintf("[TEST] idt: #GP fixed up, valid probe ok\n");
 }
 
-/* ---- Day 5: PIC + PIT ---- */
+/* ---- PIC + PIT ---- */
 static void test_timer(void) {
     /* Independent reference: TSC rate measured with polled PIT channel 2. */
     uint64_t t0 = rdtsc();
@@ -219,7 +219,7 @@ static void test_timer(void) {
     kprintf("[TEST] timer: sleep_ms(120) -> %lu ms\n", slept);
 }
 
-/* ---- Day 13: ACPI MADT, APIC vs PIC mode ---- */
+/* ---- ACPI MADT, APIC vs PIC mode ---- */
 static void test_irq_mode(void) {
     const struct madt_info *m = acpi_madt();
     if (acpi_table_count()) {
@@ -243,7 +243,7 @@ static void test_irq_mode(void) {
     }
 }
 
-/* ---- Day 13 session: PCI enumeration (q35: host bridge 8086:29c0, AHCI at 00:1f.2) ---- */
+/* ---- PCI enumeration (q35: host bridge 8086:29c0, AHCI at 00:1f.2) ---- */
 
 /* AHCI: the test boots attach build/testdisk.img (64 sectors, tools/mktestdisk.py) as a
  * second SATA disk; every sector carries its LBA and a known byte pattern. */
@@ -268,7 +268,7 @@ static void fat_expect(const char *path, const char *want) {
     size_t wl = strlen(want);
     if (n != (long)wl || memcmp(buf, want, wl)) panic("fat: %s read %ld bytes, wrong content", path, n);
 }
-/* Day 16: writing. Everything here goes to the disk at once (write-through). */
+/* Writing. Everything here goes to the disk at once (write-through). */
 static uint8_t wpat(uint32_t i) { return (uint8_t)(i * 7 + 3); }
 static void fat_write_file(const char *path, int flags, const void *data, size_t len) {
     struct file *f;
@@ -301,7 +301,7 @@ static void test_fat_write(void) {
         fat_write_file("/disk/persist.txt", 0, PERSIST_TEXT, sizeof PERSIST_TEXT - 1);
         if (vfs_mkdir(NULL, "/disk/pdir")) panic("fat: mkdir pdir");
         fat_write_file("/disk/pdir/p2.txt", 0, "second file in a new directory\n", 31);
-        /* Day 24: long names + rename (a file across directories, a whole directory) */
+        /* Long names + rename (a file across directories, a whole directory) */
         fat_write_file("/disk/tmp1.txt", 0, "renamed long name\n", 18);
         if (vfs_rename(NULL, "/disk/tmp1.txt", "/disk/pdir/Long Persisted Name.txt"))
             panic("fat: rename to long name");
@@ -360,7 +360,7 @@ static void test_fat_write(void) {
         ksnprintf(name, sizeof name, i % 2 ? "/disk/newdir/f%d.txt" : "/disk/newdir/File number %d.text", i);
         fat_expect(name, name);
     }
-    /* Day 24: long names and rename within the disk */
+    /* Long names and rename within the disk */
     if (vfs_mkdir(NULL, "/disk/a.b.c") || vfs_unlink(NULL, "/disk/a.b.c")) panic("fat: long dir name");
     if (vfs_open(NULL, "/disk/a name that is far too long for the vfs: 56 bytes!!!!!!!", O_WRONLY | O_CREAT, &f) != -ENAMETOOLONG)
         panic("fat: 56-byte name accepted");
@@ -496,7 +496,7 @@ __attribute__((noinline)) static void panic_level1(int x) {
     __asm__ volatile("");
 }
 
-/* ---- Day 6: keyboard (the harness types "hi T!<enter>" via QEMU sendkey) ---- */
+/* ---- Keyboard (the harness types "hi T!<enter>" via QEMU sendkey) ---- */
 static void test_keyboard(void) {
     char line[32];
     unsigned n = 0;

@@ -1,5 +1,5 @@
-/* Boot-time tests for the process tree (spawn/wait/orphans, Day 21) and the console
- * TTY (Day 22). The ring-3 side of the checks lives in user/bin/spawntest.c and
+/* Boot-time tests for the process tree (spawn/wait/orphans) and the console
+ * TTY. The ring-3 side of the checks lives in user/bin/spawntest.c and
  * user/bin/ttytest.c. */
 #include "proc.h"
 #include "pmm.h"
@@ -45,7 +45,7 @@ void test_wait(void) {
             proc_live_count());
 }
 
-/* Day 12 session: exec + waitpid(WNOHANG) (user/bin/exectest.c). The process execs
+/* Exec + waitpid(WNOHANG) (user/bin/exectest.c). The process execs
  * twice (exectest -> exectest stage2 -> child exit 77); the second run must give back
  * every frame. */
 void test_exec(void) {
@@ -72,7 +72,7 @@ void test_exec(void) {
             "fds/cwd/children kept, no frames leaked\n", pid, code);
 }
 
-/* Day 9 session: kill / interrupted waits / spawn fds / proclist (user/bin/killtest.c). */
+/* Kill / interrupted waits / spawn fds / proclist (user/bin/killtest.c). */
 void test_kill(void) {
     unsigned live0 = proc_live_count();
     wait_live(live0);
@@ -114,7 +114,7 @@ void test_tty(void) {
     kprintf("[TEST] tty ok: %lu lines, %lu chars erased, 1 eof\n", lines, erased);
 }
 
-/* Day 23/24: the shell runs a script from the initrd, then (in images with keyboard
+/* The shell runs a script from the initrd, then (in images with keyboard
  * input) an interactive session typed by the harness. */
 void test_shell(bool interactive) {
     int err = 0;
@@ -133,7 +133,7 @@ void test_shell(bool interactive) {
     kprintf("[TEST] shell ok: interactive session, exit %d\n", code);
 }
 
-/* Day 10 session: pipes, process groups, rename, process limit (user/bin/pipetest.c),
+/* Pipes, process groups, rename, process limit (user/bin/pipetest.c),
  * then the system-call fuzzer with one seed, and twice with another: the last run must leave the
  * frame count, VFS node count and pipe count exactly where they were. */
 static int run_argv(const char *const *argv) {
@@ -175,7 +175,7 @@ void test_pipes(void) {
             "nodes/pipes leaked, %lu pipe bytes moved so far\n", p1.bytes);
 }
 
-/* Day 11 session: user framebuffer access. /bin/demo --test checks the syscall errors,
+/* User framebuffer access. /bin/demo --test checks the syscall errors,
  * fills the screen with a known pattern and exits while still owning the screen. Here
  * we check that the pattern really reached the framebuffer, that console output
  * meanwhile doesn't draw over it, and that the console repaints itself (including the

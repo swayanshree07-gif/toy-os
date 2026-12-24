@@ -1,6 +1,6 @@
 #ifndef TERN_PROC_H
 #define TERN_PROC_H
-/* User processes (Day 15+): one address space + one thread running in ring 3.
+/* User processes: one address space + one thread running in ring 3.
  *
  * User virtual layout:
  *   USER_CODE_BASE (4 MiB)        program image (code read+execute, user)
@@ -16,12 +16,12 @@
 #define USER_CODE_BASE   0x0000000000400000ull
 #define USER_STACK_TOP   0x00007FFFFFFFE000ull
 #define USER_STACK_PAGES 4      /* mapped up front (argv lives there) */
-/* Day 20: demand paging. The stack may grow on demand down to USER_STACK_TOP -
+/* Demand paging. The stack may grow on demand down to USER_STACK_TOP -
  * USER_STACK_MAX; the page below that is the guard page and is never mapped. Heap pages
  * between brk_base and the break are mapped on first touch. */
 #define USER_STACK_MAX   (1ull << 20)
 #define USER_STACK_GUARD (USER_STACK_TOP - USER_STACK_MAX - 4096)
-/* Day 21: anonymous mmap area (lazy, page-granular regions, first fit). */
+/* Anonymous mmap area (lazy, page-granular regions, first fit). */
 #define USER_MMAP_BASE   0x0000100000000000ull
 #define USER_MMAP_END    0x0000200000000000ull
 #define PROC_MAX_MMAPS   32
@@ -44,7 +44,7 @@ struct process {
     unsigned nmmaps;
     struct file *fds[PROC_MAX_FDS];   /* 0/1/2 = /dev/console; closed at exit */
     struct vnode *cwd;                /* held; relative paths start here */
-    /* Process tree (Day 21). Links are changed with interrupts off. A process spawned
+    /* Process tree. Links are changed with interrupts off. A process spawned
      * by a kernel thread has no parent and is waited for by that thread (proc_wait).
      * When a parent exits first, its children become orphans and the reaper thread
      * frees them once they have exited. */
@@ -63,7 +63,7 @@ struct process {
     uint64_t fault_cr2;
     uint64_t ticks_run, switches;
     uint64_t user_irqs;            /* interrupts that arrived while in ring 3 */
-    unsigned execs;                /* successful exec() calls (Day 12 session) */
+    unsigned execs;                /* successful exec() calls */
 };
 
 /* Create a process running a flat position-independent code blob (copied to
@@ -133,14 +133,14 @@ void test_fbdev(void);
 void test_tty(void);
 void test_shell(bool interactive);
 
-/* Day 20: map a zeroed page at va if it lies in the current process's heap or stack
+/* Map a zeroed page at va if it lies in the current process's heap or stack
  * window. Returns true if the access can be retried. */
 bool proc_demand_fault(uint64_t va);
-/* Day 21: anonymous memory. mmap(len, prot) -> address or -errno; munmap -> 0/-errno. */
+/* Anonymous memory. mmap(len, prot) -> address or -errno; munmap -> 0/-errno. */
 long proc_mmap(uint64_t len, uint64_t prot);
 long proc_munmap(uint64_t addr, uint64_t len);
 uint64_t proc_demand_faults(void);
-/* Day 22: copy-on-write fork. proc_fork(r) clones the caller (r = its syscall frame);
+/* Copy-on-write fork. proc_fork(r) clones the caller (r = its syscall frame);
  * proc_cow_fault resolves a write to a shared page of the current process. */
 long proc_fork(struct regs *r);
 bool proc_cow_fault(uint64_t va);

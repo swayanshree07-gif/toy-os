@@ -1,4 +1,4 @@
-/* /bin/tsh: the TernOS shell (plan Day 23).
+/* /bin/tsh: the TernOS shell.
  *
  *   tsh            interactive: prompt, reads lines from the console
  *   tsh FILE       runs the commands in FILE (each echoed as "+ cmd"), then exits
@@ -10,16 +10,16 @@
  * Redirections for programs: `< file` (stdin), `> file` (stdout, truncate),
  * `>> file` (stdout, append), `2> file` (stderr). The program runs in the foreground:
  * Ctrl-C kills it (status 130).
- * Pipelines (Day 10 session): `a | b | c` connects stdout of each program to stdin of
+ * Pipelines: `a | b | c` connects stdout of each program to stdin of
  * the next through kernel pipes (a redirection given for a stage wins over the pipe).
  * All stages share one process group (the first stage's pid), which becomes the
  * foreground group, so Ctrl-C stops the whole pipeline. The status is the last
- * stage's. Day 13 session: the output-only builtins (pwd, status, help, jobs) may
+ * stage's. the output-only builtins (pwd, status, help, jobs) may
  * be pipeline stages: the program stages are spawned first, then the shell itself
  * runs the builtin with its fds 0-2 swapped for the stage's pipe ends (dup2), so it
  * sees the real shell state (e.g. `jobs | wc`). Builtins that change the shell
  * (cd, exit, exec, fg, wait) are rejected in pipelines.
- * Background jobs (Day 12 session): a command line ending in `&` (a program or a
+ * Background jobs: a command line ending in `&` (a program or a
  * pipeline) starts without waiting; it stays in its own process group, so Ctrl-C does
  * not reach it, and its stdin is /dev/null unless redirected. The shell prints
  * "[N] PGID", and reports "[N] done ..." (or exit status / interrupted / killed) when
@@ -239,7 +239,7 @@ static void job_wait_fg(struct job *j) {
     setfg(0);
 }
 
-/* Day 23: programs start with fork + exec. The child moves the stage's fds to 0-2
+/* Programs start with fork + exec. The child moves the stage's fds to 0-2
  * (-1 = the console, as spawn did), closes everything else (so no stray pipe write
  * end keeps a reader from seeing EOF), joins the pipeline's process group and execs.
  * The path is checked first so "not found" is still reported by the shell itself. */
@@ -452,7 +452,7 @@ static int split_pipes(char *line, char **seg, int max) {
     return n;
 }
 
-/* Builtins with redirections (Day 12 session): the shell's own fds 0-2 are saved with
+/* Builtins with redirections: the shell's own fds 0-2 are saved with
  * dup, the redirection files put in their place with dup2, and restored afterwards. */
 static bool builtin_redirect(const struct redir *rd) {
     if (!rd->in && !rd->out && !rd->err) return true;

@@ -7,7 +7,7 @@
 #include "kprintf.h"
 #include "string.h"
 
-/* ---- Day 10: cooperative switching (preemption off) ---- */
+/* ---- Cooperative switching (preemption off) ---- */
 static char trace[64];
 static unsigned trace_len;
 
@@ -40,7 +40,7 @@ static void test_coop(void) {
     kprintf("[TEST] threads ok: interleaved '%s', exit codes joined, stacks freed\n", trace);
 }
 
-/* ---- Day 11: preemption and sleeping ---- */
+/* ---- Preemption and sleeping ---- */
 static volatile bool spin_stop;
 static volatile uint64_t spin_count[3];
 
@@ -98,7 +98,7 @@ static void test_preempt(void) {
             wake_at[1], wake_at[0]);
 }
 
-/* ---- Day 12: mutex, semaphores (producer/consumer), spinlock ---- */
+/* ---- Mutex, semaphores (producer/consumer), spinlock ---- */
 static struct mutex mtx;
 static volatile uint64_t shared_counter;
 

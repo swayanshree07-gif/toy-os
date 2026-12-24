@@ -50,12 +50,12 @@ void syscall_init(void) {
  * User pointers are validated against the current page tables; nothing can unmap them
  * while we run (single CPU, one thread per process), so plain memcpy is then safe. */
 static bool user_ok(uint64_t va, uint64_t len, bool write) {
-    /* Day 20: fault in lazy heap/stack pages first, as a user access would */
+    /* Fault in lazy heap/stack pages first, as a user access would */
     if (len && va < 0x0000800000000000ull && len <= 0x0000800000000000ull - va)
         for (uint64_t pg = ALIGN_DOWN(va, PAGE_SIZE); pg < va + len; pg += PAGE_SIZE)
             if (!vmm_translate(proc_current()->pml4, pg, NULL, NULL) && !proc_demand_fault(pg))
                 return false;              /* stop at the first hole: huge lengths are cheap */
-    /* Day 22: the kernel is about to write: break copy-on-write sharing first */
+    /* The kernel is about to write: break copy-on-write sharing first */
     if (write && len && va < 0x0000800000000000ull && len <= 0x0000800000000000ull - va)
         for (uint64_t pg = ALIGN_DOWN(va, PAGE_SIZE); pg < va + len; pg += PAGE_SIZE)
             proc_cow_fault(pg);
@@ -213,7 +213,7 @@ static long sys_brk(uint64_t want) {
         return (long)p->brk;
     uint64_t old_end = ALIGN_UP(p->brk, PAGE_SIZE), new_end = ALIGN_UP(want, PAGE_SIZE);
     if (new_end > old_end) {
-        /* Day 20: nothing is mapped now; pages appear on first touch (proc_demand_fault).
+        /* Nothing is mapped now; pages appear on first touch (proc_demand_fault).
          * Refuse growth that could never be backed by the free frames. */
         if ((new_end - old_end) / PAGE_SIZE > pmm_free_frames()) return (long)p->brk;
     } else {
@@ -428,7 +428,7 @@ static long sys_proclist(uint64_t ubuf, uint64_t max) {
     return n;
 }
 
-/* ---- framebuffer + power (Day 11 session) ---- */
+/* ---- framebuffer + power ---- */
 static long sys_fbinfo(uint64_t uinfo) {
     if (!user_ok(uinfo, sizeof(struct tern_fbinfo), true)) return -EFAULT;
     struct tern_fbinfo fi;
