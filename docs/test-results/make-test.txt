@@ -250,7 +250,7 @@ QEMU="qemu-system-x86_64" QEMU_COMMON="-machine q35 -m 256M -bios /usr/share/ovm
   PASS  \[TEST\] fat: persist.txt \+ pdir/p2.txt written for the next boot
   PASS  host: fatimg get /persist.txt
   PASS  host: fatimg get /pdir/p2.txt
-  PASS  host: fatimg get long name renamed into pdir (Day 24)
+  PASS  host: fatimg get long name renamed into pdir
   PASS  host: fatimg ls shows the moved long-named directory
   PASS  host: mtools agrees on the long names
   PASS  host: no scratch files left (w1.dat, newdir, shdir, notes.txt)
