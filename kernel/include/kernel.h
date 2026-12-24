@@ -3,7 +3,7 @@
 #include <stdbool.h>
 
 #define TERNOS_NAME    "TernOS"
-#define TERNOS_VERSION "0.1.0"
+#define TERNOS_VERSION "1.0.0"
 
 /* QEMU isa-debug-exit (iobase 0xf4): exit status = (code << 1) | 1. */
 #define QEMU_EXIT_SUCCESS 0x10   /* -> host status 33 */
